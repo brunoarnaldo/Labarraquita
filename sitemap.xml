@@ -51,6 +51,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://labarraquita.com.uy/catalogo/perros/cachorros/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/catalogo/perros/razas-pequenas/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/catalogo/perros/light-y-senior/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/catalogo/perros/bolsas-grandes-economicas/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/catalogo/gatos/castrados/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/catalogo/gatos/piedras-sanitarias/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://labarraquita.com.uy/marcas/astro/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -178,6 +214,18 @@
   </url>
   <url>
     <loc>https://labarraquita.com.uy/guias/harina-000-vs-0000-cual-usar/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/guias/comida-para-gatos-castrados-y-piedras-sanitarias/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://labarraquita.com.uy/guias/comida-para-perros-buena-y-rendidora-uruguay/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

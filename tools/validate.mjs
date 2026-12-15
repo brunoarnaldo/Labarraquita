@@ -122,8 +122,8 @@ for(const rel of htmlFiles){
   } else {
     const desc = decodeEntities(descM[1].trim());
     if(desc.length > maxMetaLen) maxMetaLen = desc.length;
-    if(desc.length > 165){
-      fail(`${rel}: meta description demasiado larga (${desc.length} chars > 165)`);
+    if(desc.length > 160){
+      fail(`${rel}: meta description demasiado larga (${desc.length} chars > 160)`);
     }
     if(!/[.!?…]$/.test(desc)){
       fail(`${rel}: meta description no termina con cierre limpio: "${desc.slice(-30)}"`);
@@ -246,10 +246,48 @@ const rutasSrc = fs.readFileSync(path.join(ROOT, "js/rutas.js"), "utf8");
 const rutasObj = JSON.parse(rutasSrc.match(/window\.LB_RUTAS\s*=\s*(\{[\s\S]*?\});/)[1]);
 const productUrls = Object.values(rutasObj);
 
-for(const reqFile of ["llms.txt", "llms-full.txt", "robots.txt", "_headers", "_redirects", "404.html", "js/cart.js"]){
+for(const reqFile of ["llms.txt", "llms-full.txt", "feed-productos.xml", "robots.txt", "_headers", "_redirects", "404.html", "js/cart.js"]){
   const p = path.join(ROOT, reqFile);
   if(!fs.existsSync(p) || fs.readFileSync(p, "utf8").trim().length === 0){
     fail(`Archivo requerido faltante o vacío: ${reqFile}`);
+  }
+}
+
+const subcatUrls = [
+  "/catalogo/perros/cachorros/",
+  "/catalogo/perros/razas-pequenas/",
+  "/catalogo/perros/light-y-senior/",
+  "/catalogo/perros/bolsas-grandes-economicas/",
+  "/catalogo/gatos/castrados/",
+  "/catalogo/gatos/piedras-sanitarias/"
+];
+
+for(const su of subcatUrls){
+  const relFile = su.slice(1) + "index.html";
+  const absFile = path.join(ROOT, relFile);
+  if(!fs.existsSync(absFile)){
+    fail(`Falta página de subcategoría obligatoria: ${relFile}`);
+  } else {
+    const html = fs.readFileSync(absFile, "utf8");
+    const ldM = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    if(ldM){
+      try{
+        const parsed = JSON.parse(ldM[1]);
+        const types = new Set((parsed["@graph"] || []).map((n) => n["@type"]));
+        for(const reqType of ["CollectionPage", "FAQPage", "BreadcrumbList"]){
+          if(!types.has(reqType)) fail(`${relFile}: falta JSON-LD @type=${reqType}`);
+        }
+      }catch{}
+    }
+  }
+}
+
+if(fs.existsSync(path.join(ROOT, "llms.txt"))){
+  const llmsTxt = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
+  for(const su of subcatUrls){
+    if(!llmsTxt.includes(SITE + su)){
+      fail(`llms.txt no incluye la subcategoría: ${SITE + su}`);
+    }
   }
 }
 
@@ -259,6 +297,76 @@ if(fs.existsSync(path.join(ROOT, "llms-full.txt"))){
     if(!fullTxt.includes(SITE + u)){
       fail(`llms-full.txt no incluye el producto: ${SITE + u}`);
     }
+  }
+  for(const su of subcatUrls){
+    if(!fullTxt.includes(SITE + su)){
+      fail(`llms-full.txt no incluye la subcategoría: ${SITE + su}`);
+    }
+  }
+}
+
+/* ── 4b. Validar feed-productos.xml (Google Merchant Center) ──────── */
+let feedItemsCount = 0;
+const feedPath = path.join(ROOT, "feed-productos.xml");
+if(fs.existsSync(feedPath)){
+  const feedXml = fs.readFileSync(feedPath, "utf8");
+  if(!feedXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')){
+    fail("feed-productos.xml: falta cabecera XML UTF-8");
+  }
+  if(!feedXml.includes('<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">') || !feedXml.includes("</channel>") || !feedXml.includes("</rss>")){
+    fail("feed-productos.xml: estructura RSS 2.0 / xmlns:g inválida");
+  }
+  if(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(feedXml)){
+    fail("feed-productos.xml: contiene ampersand (&) sin escapar");
+  }
+  if(sitemapLocs.some((u) => u.endsWith("/feed-productos.xml"))){
+    fail("sitemap.xml no debe incluir feed-productos.xml");
+  }
+
+  const appSrc = fs.readFileSync(path.join(ROOT, "js/app.js"), "utf8");
+  const productsArr = JSON.parse(appSrc.match(/var PRODUCTS\s*=\s*(\[[\s\S]*?\]);/)[1]);
+  const expectedPriced = productsArr.filter((p) => p.price !== null && p.price !== undefined).length;
+
+  const itemBlocks = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+  feedItemsCount = itemBlocks.length;
+  if(feedItemsCount !== expectedPriced){
+    fail(`feed-productos.xml: cantidad de items (${feedItemsCount}) !== productos con precio (${expectedPriced})`);
+  }
+
+  const seenIds = new Set();
+  for(const block of itemBlocks){
+    const tag = (name) => {
+      const m = block.match(new RegExp(`<${name}>([^<]*)</${name}>`));
+      return m ? decodeEntities(m[1].trim()) : null;
+    };
+    const id = tag("g:id");
+    const title = tag("g:title");
+    const desc = tag("g:description");
+    const link = tag("g:link");
+    const img = tag("g:image_link");
+    const avail = tag("g:availability");
+    const cond = tag("g:condition");
+    const price = tag("g:price");
+    const ptype = tag("g:product_type");
+    const gcat = tag("g:google_product_category");
+    const weight = tag("g:shipping_weight");
+
+    if(!id) fail("feed-productos.xml: item sin g:id");
+    else if(seenIds.has(id)) fail(`feed-productos.xml: g:id duplicado (${id})`);
+    else seenIds.add(id);
+
+    if(!title) fail(`feed-productos.xml (${id}): falta g:title`);
+    if(!desc) fail(`feed-productos.xml (${id}): falta g:description`);
+    if(!link || !link.startsWith(SITE + "/")) fail(`feed-productos.xml (${id}): g:link inválido (${link})`);
+    else if(!urlExists(link.slice(SITE.length), "feed-productos.xml")) fail(`feed-productos.xml (${id}): g:link inexistente (${link})`);
+    if(!img || !img.startsWith(SITE + "/")) fail(`feed-productos.xml (${id}): g:image_link inválido (${img})`);
+    else if(!fs.existsSync(path.join(ROOT, img.slice(SITE.length + 1)))) fail(`feed-productos.xml (${id}): g:image_link no existe en disco (${img})`);
+    if(avail !== "in_stock") fail(`feed-productos.xml (${id}): g:availability inválido (${avail})`);
+    if(cond !== "new") fail(`feed-productos.xml (${id}): g:condition inválido (${cond})`);
+    if(!price || !/^\d+(?:\.\d{2})?\s+(?:UYU|USD)$/.test(price)) fail(`feed-productos.xml (${id}): g:price inválido (${price})`);
+    if(!ptype) fail(`feed-productos.xml (${id}): falta g:product_type`);
+    if(!gcat) fail(`feed-productos.xml (${id}): falta g:google_product_category`);
+    if(weight !== null && !/^\d+(?:\.\d+)?\s+kg$/.test(weight)) fail(`feed-productos.xml (${id}): g:shipping_weight inválido (${weight})`);
   }
 }
 
@@ -314,3 +422,4 @@ console.log(`  Imágenes locales válidas : ${imgCount}`);
 console.log(`  Meta description máx.    : ${maxMetaLen} chars`);
 console.log(`  URLs en sitemap.xml      : ${sitemapLocs.length}`);
 console.log(`  Productos en llms-full   : ${productUrls.length}`);
+console.log(`  Productos en feed XML    : ${feedItemsCount}`);

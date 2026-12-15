@@ -36,24 +36,42 @@ const PRODUCTS = JSON.parse(app.match(/var PRODUCTS\s*=\s*(\[[\s\S]*?\]);/)[1]);
 const IMGS = JSON.parse(app.match(/var IMGS\s*=\s*(\{[\s\S]*?\});/)[1]);
 
 const CATS = {
-  perro:   { slug:"perros",  label:"Perros",  h1:"Raciones y alimento balanceado para perros",
+  perro:   { slug:"perros",  label:"Perros",  footLabel:"Comida y raciones para perros",
+             title: (n) => `Comida para perros y raciones en Uruguay (${n} precios) | La Barraquita`,
+             ogTitle: "Comida para perros y raciones en Uruguay — La Barraquita",
+             h1:"Comida y raciones para perros en Minas y todo Uruguay",
              tipo:"Alimento balanceado para perros",
-             intro:"Trabajamos con las marcas líderes en ración para perros: Astro, Bravo, Frost, Equilibrio, Criolla, Connie, Old Prince, Pedigree y muchas más. Tenemos fórmulas para cachorros, adultos, razas pequeñas, razas grandes y perros mayores de 7 años, en bolsas desde 7 kg hasta 25 kg, con bonificación de kilos en la mayoría de las presentaciones." },
-  gato:    { slug:"gatos",   label:"Gatos",   h1:"Raciones y alimento balanceado para gatos",
+             intro:"Trabajamos con las marcas líderes en comida para perros y raciones en Uruguay: Astro, Bravo, Frost, Equilibrio, Criolla, Connie, Old Prince, Pedigree, Golden y Nativa. Tenemos fórmulas para cachorros, adultos, razas pequeñas, razas grandes, light y senior, y bolsas grandes económicas de 20 a 35 kg con kilos de regalo." },
+  gato:    { slug:"gatos",   label:"Gatos",   footLabel:"Comida y piedras para gatos",
+             title: () => "Comida para gatos y piedras sanitarias | Precios Uruguay",
+             ogTitle: "Comida para gatos y piedras sanitarias — La Barraquita",
+             h1:"Comida para gatos, raciones y piedras sanitarias",
              tipo:"Alimento balanceado para gatos",
-             intro:"Ración para gatos adultos y castrados de las mejores marcas —Atacama, Frost, Le Roy, Fámil, Equilibrio, Criolla, Connie— más la variedad más completa de piedras sanitarias de Minas. Vendemos por mayor y por menor, con envío en el día a todo el país." },
-  granja:  { slug:"granja",  label:"Granja",  h1:"Raciones para animales de granja",
+             intro:"Comida para gatos adultos y gatos castrados de las mejores marcas —Atacama, Frost, Golden, Premier, Nativa, Le Roy, Fámil, Equilibrio, Criolla y Connie— más la variedad más completa de piedras sanitarias para gatos en Minas. Vendemos por mayor y por menor, con envío en el día a todo Uruguay." },
+  granja:  { slug:"granja",  label:"Granja",  footLabel:"Raciones para granja",
+             title: () => "Raciones para granja (aves, cerdos, vacunos) | La Barraquita",
+             ogTitle: "Raciones para animales de granja en Minas y Uruguay — La Barraquita",
+             h1:"Raciones para animales de granja en Minas y Uruguay",
              tipo:"Ración para animales de granja",
-             intro:"Somos los únicos avalados por el MGAP en la zona. Raciones para aves ponedoras, pollos parrilleros, vacunos, terneros, cerdos, lechones, ovinos y conejos, en bolsas de 25 kg, más suplementos proteicos y vitamínicos. Precios mayoristas para productores y comercios." },
-  granos:  { slug:"granos",  label:"Granos",  h1:"Granos e insumos a granel",
+             intro:"Somos los únicos avalados por el MGAP en la zona. Raciones para aves ponedoras, pollos parrilleros, vacunos, terneros, cerdos, lechones, ovinos y conejos, en bolsas de 25 kg, más suplementos proteicos y vitamínicos. Precios mayoristas para productores y comercios en Minas y todo Uruguay." },
+  granos:  { slug:"granos",  label:"Granos",  footLabel:"Granos a granel",
+             title: () => "Granos a granel (maíz, avena, arroz) 25 kg | La Barraquita",
+             ogTitle: "Granos a granel: maíz, avena y arroz — La Barraquita",
+             h1:"Granos a granel: maíz, avena y arroz por bolsa",
              tipo:"Grano e insumo a granel",
-             intro:"Maíz entero, maíz quebrado, arroz y avena para caballos, en bolsas de 25 y 35 kg. Insumos para alimentar aves de corral, cerdos, vacunos y equinos, con entrega en tu casa o tu establecimiento." },
-  cuidado: { slug:"sanidad", label:"Sanidad", h1:"Sanidad animal y control de plagas",
+             intro:"Maíz entero, maíz quebrado, arroz en bolsa de 25 kg y avena para caballos en bolsa de 35 kg. Granos a granel para alimentar aves de corral, cerdos, vacunos y equinos, con entrega en el día en Minas y envíos a todo Uruguay." },
+  cuidado: { slug:"sanidad", label:"Sanidad", footLabel:"Sanidad y antiparasitarios",
+             title: () => "Sanidad animal y antiparasitarios (Simparica, pipetas) | Uruguay",
+             ogTitle: "Sanidad animal y antiparasitarios — La Barraquita",
+             h1:"Sanidad animal, antiparasitarios y control de plagas",
              tipo:"Producto de sanidad animal y control de plagas",
-             intro:"Antiparasitarios internos y externos, pipetas, Simparica Trio para perros de 5 a 60 kg, mata pulgas y garrapatas, venenos para hormigas y cucarachas. Consultá siempre al veterinario por la dosis según el peso del animal." },
-  harina:  { slug:"harinas", label:"Harinas", h1:"Harina de trigo por bolsa y por pack",
+             intro:"Antiparasitarios internos y externos, pipetas, Simparica Trio para perros de 5 a 60 kg, mata pulgas y garrapatas, auxiliar educativo y venenos para hormigas y cucarachas. Envíos en el día en Minas y todo Uruguay; consultá siempre al veterinario por la dosis según el peso del animal." },
+  harina:  { slug:"harinas", label:"Harinas", footLabel:"Harinas por bolsa",
+             title: () => "Harina de trigo 000 y 0000 por bolsa 25 kg | La Barraquita",
+             ogTitle: "Harina de trigo por bolsa de 25 kg y pack — La Barraquita",
+             h1:"Harina de trigo por bolsa de 25 kg y por pack",
              tipo:"Harina de trigo",
-             intro:"Harina de trigo 00, 000, 0000 e integral en bolsas de 25 kg, y packs de 12 unidades de Harina Uruguay y Primor. Precios mayoristas para panaderías, pizzerías y comercios de Minas y todo el país." }
+             intro:"Harina de trigo 00, 000, 0000 e integral en bolsas de 25 kg, y packs de 12 unidades de Harina Uruguay y Primor. Precios mayoristas para panaderías, pizzerías y comercios de Minas y todo Uruguay." }
 };
 
 /* Marcas que valen una página propia (se generan solo si tienen 2+ productos) */
@@ -143,6 +161,9 @@ function slug(s){
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+function escXml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+}
 function fmtUYU(n){ return "$ " + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 function fmtUSD(n){ return "US$ " + n.toFixed(2).replace(".", ","); }
 function precio(p){
@@ -219,11 +240,13 @@ const items = PRODUCTS.map(function(p){
   const otra = marca ? null : OTRAS_MARCAS.find(function(m){
     return m.ids ? m.ids.includes(p.id) : m.re.test(p.name);
   });
+  const esPiedra = /piedra|sanitaria/i.test(p.name);
   return {
     ...p,
     cat_slug: cat.slug,
     cat_label: cat.label,
-    tipo: /sanitaria/i.test(p.name) ? "Piedra sanitaria absorbente para gatos" : cat.tipo,
+    esPiedra: esPiedra,
+    tipo: esPiedra ? "Piedra sanitaria para gatos" : cat.tipo,
     slug: s,
     url: "/catalogo/" + cat.slug + "/" + s + "/",
     img: IMGS[p.img] ? "/" + IMGS[p.img] : null,
@@ -269,6 +292,201 @@ const marcas = MARCAS.map(function(m){
   const lista = items.filter(function(it){ return it.marca === m.nombre; });
   return { ...m, slug: slug(m.nombre), url: "/marcas/" + slug(m.nombre) + "/", items: lista };
 }).filter(function(m){ return m.items.length >= 2; });
+
+/* Subcategorías de alta intención comercial (generadas automáticamente desde PRODUCTS) */
+const SUBCATS = [
+  {
+    cat: "perro",
+    slug: "cachorros",
+    label: "Comida para cachorros",
+    chipLabel: "Cachorros",
+    title: "Comida para perros cachorros: precios en Uruguay | La Barraquita",
+    ogTitle: "Comida para perros cachorros: precios en Uruguay — La Barraquita",
+    h1: "Comida para perros cachorros",
+    desc: "Comida y raciones para perros cachorros en Uruguay: Bravo Baby, Frost, Criolla y Nativa con precios actualizados y envío en el día en Minas y todo el país.",
+    intro: "Fórmulas específicas para cachorros en etapa de crecimiento: mayor proteína, energía, calcio y fósforo balanceados, y croqueta adaptada a bocas chicas. Compará precio por bolsa y por kilo en nuestras líneas económicas, estándar y premium.",
+    consejoH2: "Cómo elegir comida para un cachorro",
+    consejoHtml: `<p>Los cachorros necesitan comer proporcionalmente más energía y proteínas que un perro adulto. Hasta los 4 meses conviene repartir la ración diaria en 3 o 4 comidas; de los 4 meses al año, en 2 o 3 comidas. En razas grandes conviene mantener la fórmula de cachorro hasta los 12–18 meses.</p><p>Mirá nuestras guías <a href="/guias/que-racion-elegir-adulto-cachorro-senior-light/">qué ración elegir según edad y tamaño</a> y <a href="/guias/cuanta-racion-darle-a-un-perro-por-dia/">cuánta ración darle a un perro por día</a>.</p>`,
+    filter: (it) => it.cat === "perro" && /cachorr|baby/i.test(it.name),
+    faq: (lista, stats) => [
+      {
+        q: "¿Cuánto sale la comida para perros cachorros en Uruguay?",
+        a: `Tenemos ${lista.length} opciones de comida para cachorros desde ${stats.minPrecio} (desde ${stats.minPpk} por kilo), con marcas como Criolla, Bravo Baby, Frost y Nativa.`
+      },
+      {
+        q: "¿Hasta qué edad conviene darle ración para cachorros a un perro?",
+        a: "En razas pequeñas y medianas suele darse hasta los 10 a 12 meses. En razas grandes o gigantes conviene continuar hasta los 12 a 18 meses para acompañar el desarrollo óseo y articular."
+      },
+      {
+        q: "¿Hacen envíos de comida para cachorros en Minas y todo Uruguay?",
+        a: "Sí: entregamos en el día sin costo en Minas y en menos de 24 horas en Lavalleja y todo el Uruguay con flota propia. Pedí por WhatsApp al 092 109 806."
+      }
+    ]
+  },
+  {
+    cat: "perro",
+    slug: "razas-pequenas",
+    label: "Perros razas pequeñas",
+    chipLabel: "Razas pequeñas",
+    title: "Comida para perros razas pequeñas: precios Uruguay | La Barraquita",
+    ogTitle: "Comida para perros razas pequeñas: precios en Uruguay — La Barraquita",
+    h1: "Comida para perros de razas pequeñas",
+    desc: "Raciones y comida para perros de razas pequeñas en Uruguay: croqueta chica de Astro, Bravo, Frost, Equilibrio y Nativa con envío en el día a todo el país.",
+    intro: "Los perros chicos tienen metabolismo más rápido y mandíbula pequeña: necesitan croqueta chica, fácil de masticar, y mayor concentración energética. Acá reunimos todas nuestras raciones para razas pequeñas con precios actualizados y costo por kilo.",
+    consejoH2: "Qué buscar en una ración para razas pequeñas",
+    consejoHtml: `<p>Además del tamaño reducido de la croqueta, las líneas de razas pequeñas suelen incorporar cuidado dental (los perros chicos acumulan sarro con facilidad) y alta digestibilidad para heces más firmes y con menos olor en casas o apartamentos. Si tenés un solo perro de menos de 10 kg, las bolsas de 7 a 10 kg se conservan más frescas hasta el final.</p><p>Leé también <a href="/guias/que-racion-elegir-adulto-cachorro-senior-light/">cómo elegir según edad y tamaño</a> y <a href="/guias/cuanta-racion-darle-a-un-perro-por-dia/">cuántos gramos dar por día</a>.</p>`,
+    filter: (it) => it.cat === "perro" && /pequeñ|pequen|small/i.test(it.name),
+    faq: (lista, stats) => [
+      {
+        q: "¿Qué marcas de comida para perros razas pequeñas tienen en stock?",
+        a: `Contamos con ${lista.length} presentaciones para razas pequeñas de Astro, Bravo, Frost, Equilibrio y Nativa, en bolsas de 7 kg a 15 kg.`
+      },
+      {
+        q: "¿Por qué conviene dar ración específica para razas pequeñas?",
+        a: "Porque la croqueta es más chica para facilitar la masticación, aporta la densidad energética que necesita su metabolismo rápido y suele incluir beneficios para la salud bucal y el pelaje."
+      },
+      {
+        q: "¿Cuánto dura una bolsa de 7 a 10 kg en un perro chico?",
+        a: "Un perro de 5 kg come entre 80 y 120 gramos por día: una bolsa de 7 kg rinde alrededor de 2 meses, y una de 10 kg cerca de 3 meses."
+      }
+    ]
+  },
+  {
+    cat: "perro",
+    slug: "light-y-senior",
+    label: "Perros light y senior",
+    chipLabel: "Light y senior",
+    title: "Comida light y senior para perros: precios Uruguay | La Barraquita",
+    ogTitle: "Comida light y senior para perros: precios en Uruguay — La Barraquita",
+    h1: "Comida light y senior para perros mayores o con sobrepeso",
+    desc: "Comida light y senior para perros mayores de 7 años o con sobrepeso en Uruguay: Astro Senior, Golden Senior, Bravo Light, Frost Light y Nativa con envío.",
+    intro: "Fórmulas bajas en calorías para perros castrados, sedentarios o con sobrepeso (línea Light) y raciones para perros mayores de 7 años (línea Senior) con soporte articular y croqueta adaptada. Compará presentaciones y precios por kilo.",
+    consejoH2: "Cuándo pasar a comida light o senior",
+    consejoHtml: `<p>A partir de los 7 años (o antes en razas grandes) baja el nivel de actividad y las articulaciones necesitan apoyo extra: una ración <b>senior</b> reduce las calorías y cuida dientes y movilidad. Para perros adultos castrados o con sobrepeso, una fórmula <b>light</b> aporta menos grasa y más fibra para mantener la saciedad sin perder masa muscular.</p><p>Consultá nuestra guía <a href="/guias/que-racion-elegir-adulto-cachorro-senior-light/">adulto, cachorro, senior o light: qué ración elegir</a> y verificá siempre el plan nutricional con tu veterinario.</p>`,
+    filter: (it) => it.cat === "perro" && /light|senior/i.test(it.name),
+    faq: (lista, stats) => [
+      {
+        q: "¿Cuál es la diferencia entre comida light y comida senior para perros?",
+        a: "La línea light está pensada para bajar o controlar el peso (menos grasa y más fibra) en perros adultos sedentarios o castrados. La línea senior (7+) además de moderar calorías incorpora nutrientes orientados a las articulaciones y croqueta más fácil de masticar."
+      },
+      {
+        q: "¿Cuánto sale la comida light o senior para perros en Uruguay?",
+        a: `Tenemos ${lista.length} opciones de líneas light y senior desde ${stats.minPrecio} (${stats.minPpk} por kilo), en marcas como Bravo Light, Golden Senior, Astro Senior, Frost Light y Nativa Senior & Light.`
+      },
+      {
+        q: "¿Cómo hacer el cambio a una ración light o senior?",
+        a: "Mezclá la ración nueva con la anterior durante 7 días, subiendo la proporción de a poco para cuidar la digestión, y medí siempre la porción diaria según el peso objetivo de tu perro."
+      }
+    ]
+  },
+  {
+    cat: "perro",
+    slug: "bolsas-grandes-economicas",
+    label: "Bolsas grandes económicas",
+    chipLabel: "Bolsas grandes (20–35 kg)",
+    title: "Comida para perros barata y bolsas grandes (20 a 35 kg) | Uruguay",
+    ogTitle: "Comida para perros barata y bolsas grandes (20 a 35 kg) — La Barraquita",
+    h1: "Comida para perros barata y bolsas grandes de 20 a 35 kg",
+    desc: "Comida para perros barata y bolsas grandes de 20 a 35 kg en Uruguay ordenadas por menor precio por kilo. Combos con kilos de regalo y envío en el día.",
+    intro: "Todas nuestras bolsas grandes de comida para perros (desde 20 kg hasta combos de 35 kg con kilos de regalo), ordenadas automáticamente de menor a mayor precio por kilo para que encuentres la opción más rendidora para perros grandes o casas con varios animales.",
+    consejoH2: "Cómo ahorrar en comida para perros sin bajar calidad",
+    consejoHtml: `<p>Comprar bolsas de 20 a 35 kg —especialmente los combos con 2, 3, 7 o 10 kg de regalo— reduce el precio por kilo entre 25 % y 45 % frente a bolsas chicas. Para conservarlas bien, mantené la bolsa original bien cerrada dentro de un recipiente con tapa en lugar fresco y seco.</p><p>Leé nuestra guía completa <a href="/guias/comida-para-perros-buena-y-rendidora-uruguay/">cómo elegir una comida para perros buena y rendidora en Uruguay</a>.</p>`,
+    filter: (it) => it.cat === "perro" && (parsePres(it.pres).kg || 0) >= 20,
+    sortByPpk: true,
+    faq: (lista, stats) => [
+      {
+        q: "¿Cuál es la comida para perros más barata por kilo en bolsa grande?",
+        a: `En esta selección de ${lista.length} bolsas de 20 a 35 kg los precios arrancan en ${stats.minPpk} por kilo (bolsas desde ${stats.minPrecio}), incluyendo combos con kilos bonificados como Oriunda 20+2 kg, Criolla 25+7 kg, Rex 25 kg, Prot 20+3 kg y Nhock 25+10 kg.`
+      },
+      {
+        q: "¿Conviene comprar bolsas grandes de 20 a 35 kg con kilos de regalo?",
+        a: "Sí, especialmente si tenés un perro mediano o grande o más de un perro: el ahorro por kilo respecto a bolsas de 7 u 8 kg suele ser del 25 % al 45 %, y en la tabla de arriba podés comparar el valor exacto por kilo."
+      },
+      {
+        q: "¿Venden bolsas grandes de comida para perros por mayor y con envío?",
+        a: "Sí, vendemos por menor y por mayor con flota propia: envío sin costo en el día en Minas y en menos de 24 horas al resto de Lavalleja y todo el Uruguay."
+      }
+    ]
+  },
+  {
+    cat: "gato",
+    slug: "castrados",
+    label: "Gatos castrados",
+    chipLabel: "Gatos castrados",
+    title: "Comida para gatos castrados: precios en Uruguay | La Barraquita",
+    ogTitle: "Comida para gatos castrados: precios en Uruguay — La Barraquita",
+    h1: "Comida para gatos castrados y esterilizados",
+    desc: "Comida para gatos castrados en Uruguay: Atacama, Golden, Premier, Frost y Nativa con control de peso y cuidado urinario. Precios y envío en el día.",
+    intro: "Raciones formuladas especialmente para gatos adultos castrados o esterilizados: menos calorías para prevenir el sobrepeso y minerales controlados para cuidar el tracto urinario. Compará bolsas de 7,5 a 10,1 kg con precio por kilo.",
+    consejoH2: "Por qué dar comida específica para gatos castrados",
+    consejoHtml: `<p>Luego de la castración el gato reduce su gasto energético y tiende a acumular peso y beber menos agua, lo que eleva el riesgo de cálculos urinarios. Una fórmula para castrados equilibra calorías, fibra y minerales para proteger su salud a largo plazo.</p><p>Leé nuestra guía práctica <a href="/guias/comida-para-gatos-castrados-y-piedras-sanitarias/">comida para gatos adultos y castrados: qué ración y piedra sanitaria elegir</a>.</p>`,
+    filter: (it) => it.cat === "gato" && /castrad/i.test(it.name),
+    faq: (lista, stats) => [
+      {
+        q: "¿Cuánto sale la comida para gatos castrados en Uruguay?",
+        a: `Tenemos ${lista.length} líneas de comida para gatos castrados desde ${stats.minPrecio} (desde ${stats.minPpk} por kilo), incluyendo Atacama, Golden, Premier, Frost y Nativa.`
+      },
+      {
+        q: "¿Desde cuándo conviene pasar a comida para gatos castrados?",
+        a: "Apenas se realiza la esterilización (en general a partir de los 6 meses en fórmulas aptas como Premier, o al llegar a la adultez según indicación veterinaria), haciendo una transición gradual de 7 días."
+      },
+      {
+        q: "¿Cuánto dura una bolsa de 7,5 a 10 kg para un gato castrado?",
+        a: "Un gato castrado de 4 kg consume entre 50 y 60 g diarios, por lo que una bolsa de 7,5 kg rinde cerca de 4 meses y una de 10 kg supera los 5 meses."
+      }
+    ]
+  },
+  {
+    cat: "gato",
+    slug: "piedras-sanitarias",
+    label: "Piedras sanitarias",
+    chipLabel: "Piedras sanitarias",
+    title: "Piedras sanitarias para gatos: precios en Uruguay | La Barraquita",
+    ogTitle: "Piedras sanitarias para gatos: precios en Uruguay — La Barraquita",
+    h1: "Piedras sanitarias para gatos en Minas y Uruguay",
+    desc: "Piedras sanitarias para gatos en Uruguay: aglomerantes y absorbentes (Stonecat, Monkcat, Sepicat, Connie, Trigato y The Best) desde $ 102 con envío.",
+    intro: "Piedras sanitarias absorbentes y aglomerantes para la bandeja de tu gato, en presentaciones desde 1,8 kg hasta bolsas grandes de 6 kg. Elegí según control de olor, facilidad de limpieza y rendimiento.",
+    consejoH2: "Cómo elegir la piedra sanitaria para tu gato",
+    consejoHtml: `<p>Si buscás limpieza diaria rápida y menos desperdicio, una <b>piedra aglomerante</b> como <a href="/catalogo/gatos/stonecat-piedra-sanitaria-4-kg/">Stonecat</a> forma terrones compactos fáciles de retirar. Si preferís <b>absorbente mineral</b> rendidora, <a href="/catalogo/gatos/sepicat-piedra-sanitaria-6-kg/">Sepicat 6 kg</a> y <a href="/catalogo/gatos/monkcat-piedra-sanitaria-4-kg/">Monkcat 4 kg</a> ofrecen excelente relación precio–rendimiento.</p><p>Mirá todos los consejos en nuestra guía <a href="/guias/comida-para-gatos-castrados-y-piedras-sanitarias/">qué ración y piedra sanitaria elegir para tu gato</a>.</p>`,
+    filter: (it) => it.cat === "gato" && /piedra/i.test(it.name),
+    faq: (lista, stats) => [
+      {
+        q: "¿Cuánto salen las piedras sanitarias para gatos en La Barraquita?",
+        a: `Tenemos ${lista.length} marcas de piedras sanitarias para gatos desde ${stats.minPrecio}, incluyendo The Best (1,8 kg), Monkcat (4 kg), Connie (3,8 L), Stonecat (4 kg), Trigato (2,5 kg) y Sepicat (6 kg).`
+      },
+      {
+        q: "¿Cuál es la diferencia entre piedra sanitaria aglomerante y absorbente?",
+        a: "La piedra aglomerante forma bloques compactos al mojarse que se sacan con la pala sin ensuciar el resto de la bandeja; la absorbente retiene la humedad y olores y se renueva por completo con mayor frecuencia a menor costo por bolsa."
+      },
+      {
+        q: "¿Puedo pedir piedras sanitarias junto con la comida para gatos con envío?",
+        a: "Sí: podés armar tu pedido combinado en la web o por WhatsApp al 092 109 806 y te lo llevamos en el día en Minas o en menos de 24 horas a todo Uruguay."
+      }
+    ]
+  }
+];
+
+const subcats = SUBCATS.map(function(sc){
+  const catObj = CATS[sc.cat];
+  let lista = items.filter(sc.filter);
+  if(sc.sortByPpk){
+    lista = lista.slice().sort(function(a, b){
+      const pa = precioUnitario(a), pb = precioUnitario(b);
+      if(!pa && !pb) return 0;
+      if(!pa) return 1;
+      if(!pb) return -1;
+      return pa.valor - pb.valor;
+    });
+  }
+  const url = "/catalogo/" + catObj.slug + "/" + sc.slug + "/";
+  if(items.some(function(it){ return it.url === url; })){
+    throw new Error("Colisión de URL entre subcategoría y producto: " + url);
+  }
+  if(lista.length < 4){
+    throw new Error(`Subcategoría ${url} tiene solo ${lista.length} productos (mínimo 4)`);
+  }
+  return { ...sc, cat_slug: catObj.slug, cat_label: catObj.label, url, items: lista };
+});
 
 /* ── 4. Plantilla base ────────────────────────────────────────────── */
 function layout(o){
@@ -353,7 +571,7 @@ ${o.body}
       <ul>
         <li><a href="/catalogo/">Todos los productos</a></li>
         ${Object.values(CATS).map(function(c){
-          return `<li><a href="/catalogo/${c.slug}/">${c.label}</a></li>`;
+          return `<li><a href="/catalogo/${c.slug}/">${esc(c.footLabel)}</a></li>`;
         }).join("\n        ")}
         <li><a href="/guias/">Guías y consejos</a></li>
         <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
@@ -361,7 +579,13 @@ ${o.body}
       </ul>
     </div>
     <div>
-      <h4>Marcas</h4>
+      <h4>Búsquedas frecuentes</h4>
+      <ul>
+        ${subcats.map(function(sc){
+          return `<li><a href="${sc.url}">${esc(sc.label)}</a></li>`;
+        }).join("\n        ")}
+      </ul>
+      <h4 class="mt">Marcas</h4>
       <ul class="foot-marcas">
         ${marcas.map(function(m){
           return `<li><a href="${m.url}">${esc(m.nombre)}</a></li>`;
@@ -404,12 +628,16 @@ const NEGOCIO = {
     { "@type": "Country", "name": "Uruguay" }
   ],
   "knowsAbout": [
+    "Comida para perros",
+    "Comida para gatos",
+    "Piedras sanitarias para gatos",
+    "Alimento balanceado en Minas, Lavalleja",
+    "Forrajería y raciones al por mayor",
     "Raciones balanceadas para perros y gatos",
     "Insumos de granja",
     "Granos sueltos",
     "Sanidad animal",
-    "Harinas por bolsa",
-    "Venta por mayor"
+    "Harinas por bolsa"
   ],
   "sameAs": [
     "https://instagram.com/raciones.labarraquita",
@@ -497,6 +725,34 @@ function card(it){
           <span class="card-price">${esc(it.precio)}</span>
         </a>
       </li>`;
+}
+
+/* Título SEO con intención comercial por categoría, evitando repeticiones */
+function productTitle(it){
+  const base = it.titulo;
+  const suf = " | La Barraquita";
+  let intent = "";
+  if(it.cat === "perro"){
+    intent = "Comida para perros";
+  } else if(it.cat === "gato"){
+    if(/piedra/i.test(base)) return `${base} para gatos${suf}`;
+    intent = it.esPiedra ? "Piedra sanitaria para gatos" : "Comida para gatos";
+  } else if(it.cat === "granja"){
+    intent = /suplemento/i.test(base) ? "Granja" : "Ración granja";
+  } else if(it.cat === "granos"){
+    intent = "Granos a granel";
+  } else if(it.cat === "cuidado"){
+    if(/antiparasit/i.test(base)) intent = "Sanidad animal";
+    else if(/simparica|pipeta|pulgas/i.test(base)) intent = "Antiparasitario";
+    else intent = "Sanidad";
+  } else if(it.cat === "harina"){
+    intent = /harina/i.test(base) ? "Precio Uruguay" : "Harina";
+  }
+  const full = `${base} — ${intent}${suf}`;
+  if(full.length <= 72) return full;
+  const medium = `${it.name} — ${intent}${suf}`;
+  if(medium.length <= 72) return medium;
+  return `${it.name} | ${intent}`;
 }
 
 /* ── 5. Fichas de producto ────────────────────────────────────────── */
@@ -626,7 +882,7 @@ ${htmlVariantes}
 ${htmlTecnica}
 ${htmlFaq}
 <section class="wrap bloque">
-  <h2 class="display">Dónde comprar ${esc(it.name)} en Minas</h2>
+  <h2 class="display">Dónde comprar ${esc(it.name)} en Minas y todo Uruguay</h2>
   <p>${esc(it.tipo)}${it.pres ? ` en presentación de <b>${esc(it.pres)}</b>` : ""}. Lo retirás en <b>Intendente Lois 523, Minas (Lavalleja)</b> o te lo llevamos con flota propia en menos de 24 horas, a Minas y a todo el país. Pedidos por WhatsApp al <b>${TEL_WA}</b>.</p>
   <p><a class="link-mas" href="/preguntas-frecuentes/">Cómo comprar, envíos y formas de pago →</a></p>
 </section>
@@ -641,7 +897,7 @@ ${relacionados.length ? `<section class="wrap bloque">
 `;
 
   write("catalogo/" + it.cat_slug + "/" + it.slug + "/index.html", layout({
-    title: `${it.titulo} — Precio y envío | La Barraquita`,
+    title: productTitle(it),
     ogTitle: `${it.titulo} · ${it.precio}`,
     desc: desc,
     url: it.url,
@@ -653,12 +909,135 @@ ${relacionados.length ? `<section class="wrap bloque">
   }));
 });
 
+/* Estadísticas de precio para textos dinámicos de categorías y subcategorías */
+function statsPrecio(lista){
+  const conPrecio = lista.filter(function(it){ return it.price !== null && it.price !== undefined; });
+  const enPesos = conPrecio.filter(function(it){ return it.cur === "UYU"; });
+  const base = enPesos.length ? enPesos : conPrecio;
+  const precios = base.map(function(it){ return it.price; }).sort(function(a, b){ return a - b; });
+  const cur = base.length ? base[0].cur : "UYU";
+  const ppks = base
+    .map(function(it){ return { it, pu: precioUnitario(it) }; })
+    .filter(function(x){ return x.pu && x.pu.unidad === "kilo"; })
+    .sort(function(a, b){ return a.pu.valor - b.pu.valor; });
+  return {
+    minPrecio: precios.length ? money(precios[0], cur) : "Consultar",
+    maxPrecio: precios.length ? money(precios[precios.length - 1], cur) : "Consultar",
+    minPpk: ppks.length ? money(ppks[0].pu.valor, cur, cur === "USD" ? 2 : 0) : null
+  };
+}
+
+function faqCategoria(key, lista){
+  const st = statsPrecio(lista);
+  if(key === "perro"){
+    return [
+      {
+        q: "¿Cuánto sale una bolsa de comida para perros en Uruguay?",
+        a: `En La Barraquita tenemos ${lista.length} presentaciones de comida para perros desde ${st.minPrecio} hasta ${st.maxPrecio} (con opciones desde ${st.minPpk} por kilo en bolsas grandes de 20 a 35 kg), abarcando gamas económicas, estándar, premium y súper premium.`
+      },
+      {
+        q: "¿Qué comida para perros conviene más por kilo?",
+        a: `Si buscás rendimiento por kilo, las bolsas grandes con kilos de regalo (20 kg + 2 kg, 25 kg + 7 kg, 25 kg + 10 kg) arrancan en ${st.minPpk}/kg. Para un solo perro o perros exigentes, una ración premium rinde más días porque la porción diaria es menor.`
+      },
+      {
+        q: "¿Cómo pedir comida para perros con envío en Minas y todo Uruguay?",
+        a: "Elegís las bolsas en el catálogo o nos escribís al WhatsApp 092 109 806. Entregamos con flota propia en el día sin costo en Minas y en menos de 24 horas en Lavalleja y todo el Uruguay, con efectivo, transferencia o tarjetas."
+      }
+    ];
+  }
+  if(key === "gato"){
+    const comidaGatos = lista.filter(function(it){ return !it.esPiedra; });
+    const piedras = lista.filter(function(it){ return it.esPiedra; });
+    const stC = statsPrecio(comidaGatos);
+    const stP = statsPrecio(piedras);
+    return [
+      {
+        q: "¿Qué comida elegir para gatos castrados?",
+        a: `Para gatos esterilizados conviene una fórmula específica baja en calorías y con control de minerales urinarios: trabajamos Atacama, Golden, Premier, Frost y Nativa Castrados. En ración para gatos adultos y castrados tenemos opciones desde ${stC.minPrecio}.`
+      },
+      {
+        q: "¿Qué piedra sanitaria para gatos conviene elegir?",
+        a: `Tenemos ${piedras.length} marcas de piedras sanitarias desde ${stP.minPrecio}: aglomerantes como Stonecat para retirar terrones sin desperdicio, absorbentes de alta duración como Monkcat, Trigato o Sepicat (6 kg) y opciones económicas como Connie y The Best.`
+      },
+      {
+        q: "¿Hacen envíos de comida para gatos y piedras sanitarias a domicilio?",
+        a: "Sí: llevamos tu pedido combinado en el día sin costo en Minas y en menos de 24 horas al resto de Lavalleja y todo Uruguay con flota propia. Pedí directo por WhatsApp al 092 109 806."
+      }
+    ];
+  }
+  if(key === "granja"){
+    return [
+      {
+        q: "¿Qué raciones para animales de granja tienen en stock?",
+        a: "Trabajamos bolsas de 25 kg para gallinas ponedoras (recría, fase 1 y fase 2 granulada o molida), pollito bebé, pollo terminación, vacunos, terneros, cerdos engorde, lechones, cerdas gestantes y lactantes, ovinos y conejos, además de suplementos proteicos y vitamínicos."
+      },
+      {
+        q: "¿Por qué las raciones de granja están en dólares y venden por mayor?",
+        a: "En Uruguay los insumos agropecuarios cotizan en dólares mayoristas; podés pagar en dólares o en pesos al tipo de cambio del día. Somos el único comercio avalado por el MGAP en la zona y tenemos lista mayorista para productores y comercios."
+      },
+      {
+        q: "¿Entregan bolsas de ración de granja en Minas y establecimientos rurales?",
+        a: "Sí, contamos con flota propia para entregar en el día en Minas y coordinar entregas en Lavalleja y todo el país. Consultanos por volumen y logística al WhatsApp 092 109 806."
+      }
+    ];
+  }
+  if(key === "granos"){
+    return [
+      {
+        q: "¿Qué granos a granel venden y de cuántos kilos son las bolsas?",
+        a: "Tenemos arroz (25 kg), maíz entero (25 kg), maíz quebrado (25 kg) y avena para caballos (35 kg), pensados para alimentar aves de corral, cerdos, vacunos y equinos."
+      },
+      {
+        q: "¿Conviene maíz entero o maíz quebrado para aves y animales de granja?",
+        a: "El maíz quebrado es más fácil de consumir y digerir para pollos, gallinas y animales chicos, mientras que el maíz entero se conserva mejor y sirve para aves adultas, cerdos y vacunos."
+      },
+      {
+        q: "¿Hacen envíos de bolsas de granos en Minas y todo Uruguay?",
+        a: "Sí: retirás en Intendente Lois 523 (Minas) o te lo llevamos con flota propia a tu casa, comercio o establecimiento rural. Pedinos cotización por cantidad al 092 109 806."
+      }
+    ];
+  }
+  if(key === "cuidado"){
+    return [
+      {
+        q: "¿Cómo elegir la presentación correcta de Simparica Trio para mi perro?",
+        a: "Simparica Trio viene en cuatro franjas según el peso exacto del perro: 5–10 kg, 10–20 kg, 20–40 kg y 40–60 kg. Pesá siempre al animal antes de comprar y confirmá la dosis con tu veterinario."
+      },
+      {
+        q: "¿Qué productos de sanidad animal y control de plagas trabajan?",
+        a: "Contamos con comprimidos masticables Simparica Trio, pipetas antiparasitarias, antiparasitario interno y externo, mata pulgas y garrapatas, auxiliar educativo para cachorros, Finn Gel para cucarachas y venenos para hormigas en polvo y granulado."
+      },
+      {
+        q: "¿Envían antiparasitarios y productos de sanidad en el día?",
+        a: "Sí, podés sumar productos de sanidad a tu pedido de ración o pedirlos solos por WhatsApp al 092 109 806, con entrega en el día en Minas y en menos de 24 horas en todo el país."
+      }
+    ];
+  }
+  return [
+    {
+      q: "¿Cuál es la diferencia entre harina de trigo 00, 000, 0000 e integral?",
+      a: "Los ceros indican el refinamiento: la 000 tiene más fuerza de gluten y es ideal para pan, facturas y pizza al molde; la 0000 es la más fina y blanca para pastelería, pastas y masas finas; la 00 e integral aportan sabor más rústico y fibra."
+    },
+    {
+      q: "¿Venden harina por bolsa de 25 kg y por pack para comercios?",
+      a: "Sí: tenemos bolsas de 25 kg de harina común, 00, 000, 0000 e integral para panaderías y pizzerías, y packs de 12 paquetes de 1 kg de Harina Uruguay 0000 y Harina Primor 0000 para almacenes."
+    },
+    {
+      q: "¿Cómo pedir harina al por mayor con envío en Minas y Uruguay?",
+      a: "Escribinos por WhatsApp al 092 109 806 para confirmar stock, cotización en dólares o pesos del día y coordinar entrega con nuestra flota propia."
+    }
+  ];
+}
+
 /* ── 6. Páginas de categoría ──────────────────────────────────────── */
 Object.keys(CATS).forEach(function(key){
   const c = CATS[key];
   const lista = porCat[key] || [];
   const crumbs = [ { n:"Inicio", u:"/" }, { n:"Catálogo", u:"/catalogo/" }, { n:c.label, u:"/catalogo/" + c.slug + "/" } ];
   const marcasCat = marcas.filter(function(m){ return m.items.some(function(i){ return i.cat === key; }); });
+  const subCatLinks = subcats.filter(function(sc){ return sc.cat === key; });
+  const preguntasCat = faqCategoria(key, lista);
+  const htmlFaqCat = bloqueFaq(preguntasCat, c.footLabel.toLowerCase());
 
   const body = `
 <section class="wrap encabezado">
@@ -666,6 +1045,7 @@ Object.keys(CATS).forEach(function(key){
   <h1 class="display">${esc(c.h1)}</h1>
   <p class="lead">${esc(c.intro)}</p>
   <p class="conteo">${lista.length} ${lista.length === 1 ? "producto" : "productos"} · precios actualizados al ${HOY.split("-").reverse().join("/")}</p>
+  ${subCatLinks.length ? `<p class="chips">Explorar: ${subCatLinks.map(function(sc){ return `<a href="${sc.url}">${esc(sc.chipLabel)} (${sc.items.length})</a>`; }).join(" ")}</p>` : ""}
   ${marcasCat.length ? `<p class="chips">Marcas: ${marcasCat.map(function(m){ return `<a href="${m.url}">${esc(m.nombre)}</a>`; }).join(" ")}</p>` : ""}
 </section>
 
@@ -674,17 +1054,17 @@ Object.keys(CATS).forEach(function(key){
     ${lista.map(card).join("\n    ")}
   </ul>
 </section>
-
+${htmlFaqCat}
 <section class="wrap bloque">
   <h2 class="display">Envíos y formas de pago</h2>
-  <p>Llevamos tu pedido de ${esc(c.label.toLowerCase())} <b>en el día</b> a Minas y a todo el Uruguay con flota propia. Vendemos <b>por mayor y por menor</b> y aceptamos efectivo, transferencias bancarias y todas las tarjetas de crédito y débito.</p>
-  <p>Escribinos al WhatsApp <a href="${waHref("Hola La Barraquita! Quiero consultar por " + c.label.toLowerCase() + ".")}" target="_blank" rel="noopener"><b>${TEL_WA}</b></a> o pasá por Intendente Lois 523, Minas, Lavalleja.</p>
+  <p>Llevamos tu pedido de ${esc(c.footLabel.toLowerCase())} <b>en el día</b> a Minas y a todo el Uruguay con flota propia. Vendemos <b>por mayor y por menor</b> y aceptamos efectivo, transferencias bancarias y todas las tarjetas de crédito y débito.</p>
+  <p>Escribinos al WhatsApp <a href="${waHref("Hola La Barraquita! Quiero consultar por " + c.footLabel.toLowerCase() + ".")}" target="_blank" rel="noopener"><b>${TEL_WA}</b></a> o pasá por Intendente Lois 523, Minas, Lavalleja.</p>
 </section>
 `;
 
   write("catalogo/" + c.slug + "/index.html", layout({
-    title: `${c.label}: ${lista.length} productos con precio | La Barraquita`,
-    ogTitle: `${c.h1} — La Barraquita`,
+    title: c.title(lista.length),
+    ogTitle: c.ogTitle,
     desc: `${c.h1} en La Barraquita, Minas (Lavalleja). ${lista.length} productos con precio y envío en el día a todo Uruguay.`,
     url: "/catalogo/" + c.slug + "/",
     crumbs: crumbs,
@@ -703,8 +1083,101 @@ Object.keys(CATS).forEach(function(key){
           })
         }
       },
+      faqLD(preguntasCat),
       breadcrumbLD(crumbs)
-    ] },
+    ].filter(Boolean) },
+    body: body
+  }));
+});
+
+/* ── 6b. Páginas de subcategoría (alta intención comercial) ─────────── */
+subcats.forEach(function(sc){
+  const lista = sc.items;
+  const st = statsPrecio(lista);
+  const crumbs = [
+    { n:"Inicio", u:"/" },
+    { n:"Catálogo", u:"/catalogo/" },
+    { n:sc.cat_label, u:"/catalogo/" + sc.cat_slug + "/" },
+    { n:sc.label, u:sc.url }
+  ];
+  const hermanas = subcats.filter(function(o){ return o.cat === sc.cat && o.slug !== sc.slug; });
+  const preguntas = sc.faq(lista, st);
+  const htmlFaqSub = bloqueFaq(preguntas, sc.label.toLowerCase());
+
+  const filasTabla = lista
+    .map(function(it){ return { it, pu: precioUnitario(it) }; })
+    .filter(function(x){ return x.pu !== null; });
+
+  const tablaHtml = filasTabla.length >= 2 ? `
+<section class="wrap bloque" id="precios-por-kilo">
+  <h2 class="display">Comparativa de precios por kilo</h2>
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr><th>Producto</th><th>Presentación</th><th>Precio</th><th>Precio por unidad</th></tr>
+      </thead>
+      <tbody>
+        ${filasTabla.map(function(x){
+          const puTxt = `${money(x.pu.valor, x.it.cur, x.it.cur === "USD" ? 2 : 0)}/${x.pu.abrev}`;
+          return `<tr><td><a class="link-mas" href="${x.it.url}">${esc(x.it.name)}</a></td><td>${esc(x.it.pres || "—")}</td><td>${esc(x.it.precio)}</td><td><b>${puTxt}</b></td></tr>`;
+        }).join("\n        ")}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota-calculo">Precios de referencia actualizados al ${HOY.split("-").reverse().join("/")}. El precio por kilo incluye los kilos bonificados de regalo cuando corresponde.</p>
+</section>` : "";
+
+  const body = `
+<section class="wrap encabezado">
+  <p class="eyebrow"><a href="/catalogo/${sc.cat_slug}/">${esc(sc.cat_label)}</a> · ${esc(sc.chipLabel)}</p>
+  <h1 class="display">${esc(sc.h1)}</h1>
+  <p class="lead">${esc(sc.intro)}</p>
+  <p class="conteo">${lista.length} productos disponibles${st.minPpk ? ` · desde ${st.minPpk}/kg` : ` · desde ${st.minPrecio}`} · actualizado al ${HOY.split("-").reverse().join("/")}</p>
+  <p class="chips"><a href="/catalogo/${sc.cat_slug}/">Ver todo ${esc(sc.cat_label.toLowerCase())}</a> ${hermanas.map(function(h){ return `<a href="${h.url}">${esc(h.chipLabel)} (${h.items.length})</a>`; }).join(" ")}</p>
+</section>
+
+<section class="wrap bloque">
+  <ul class="grid">
+    ${lista.map(card).join("\n    ")}
+  </ul>
+</section>
+${tablaHtml}
+<section class="wrap bloque">
+  <h2 class="display">${esc(sc.consejoH2)}</h2>
+  ${sc.consejoHtml}
+</section>
+${htmlFaqSub}
+<section class="wrap bloque">
+  <h2 class="display">Pedidos y envíos en Minas y todo Uruguay</h2>
+  <p>Armá tu pedido en la web o escribinos por WhatsApp al <a href="${waHref("Hola La Barraquita! Quiero consultar por " + sc.label.toLowerCase() + ".")}" target="_blank" rel="noopener"><b>${TEL_WA}</b></a>. Entregamos con flota propia <b>en el día sin costo en Minas</b> y en menos de 24 horas al resto del Uruguay. Venta por mayor y menor.</p>
+</section>
+`;
+
+  write("catalogo/" + sc.cat_slug + "/" + sc.slug + "/index.html", layout({
+    title: sc.title,
+    ogTitle: sc.ogTitle,
+    desc: sc.desc,
+    url: sc.url,
+    crumbs: crumbs,
+    jsonld: { "@context":"https://schema.org", "@graph":[
+      {
+        "@type": "CollectionPage",
+        "@id": SITE + sc.url + "#pagina",
+        "name": sc.h1,
+        "description": sc.desc,
+        "isPartOf": { "@id": SITE + "/#sitio" },
+        "about": NEGOCIO,
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": lista.length,
+          "itemListElement": lista.map(function(it, i){
+            return { "@type":"ListItem", "position": i + 1, "url": SITE + it.url, "name": it.titulo };
+          })
+        }
+      },
+      faqLD(preguntas),
+      breadcrumbLD(crumbs)
+    ].filter(Boolean) },
     body: body
   }));
 });
@@ -761,10 +1234,34 @@ ${Object.keys(CATS).map(function(key){
 marcas.forEach(function(m){
   const crumbs = [ { n:"Inicio", u:"/" }, { n:"Catálogo", u:"/catalogo/" }, { n:m.nombre, u:m.url } ];
   const cats = [...new Set(m.items.map(function(i){ return i.cat_label; }))];
+  const hasPerro = m.items.some(function(i){ return i.cat === "perro"; });
+  const hasGato = m.items.some(function(i){ return i.cat === "gato"; });
+  let brandTitle, brandH1, brandOg;
+  if(m.nombre === "Simparica"){
+    brandTitle = "Simparica Trio para perros: precios en Uruguay | La Barraquita";
+    brandH1 = "Simparica Trio para perros en Minas y todo Uruguay";
+    brandOg = "Simparica Trio para perros: precios en Uruguay — La Barraquita";
+  } else if(hasPerro && hasGato){
+    brandTitle = `Comida ${m.nombre} para perros y gatos: precios en Uruguay | La Barraquita`;
+    brandH1 = `Comida ${m.nombre} para perros y gatos en Minas y Uruguay`;
+    brandOg = `Comida ${m.nombre} para perros y gatos — precios en Uruguay`;
+  } else if(hasPerro){
+    brandTitle = `Comida ${m.nombre} para perros: precios en Uruguay | La Barraquita`;
+    brandH1 = `Comida ${m.nombre} para perros en Minas y todo Uruguay`;
+    brandOg = `Comida ${m.nombre} para perros — precios en Uruguay`;
+  } else if(hasGato){
+    brandTitle = `Comida ${m.nombre} para gatos: precios en Uruguay | La Barraquita`;
+    brandH1 = `Comida ${m.nombre} para gatos en Minas y todo Uruguay`;
+    brandOg = `Comida ${m.nombre} para gatos — precios en Uruguay`;
+  } else {
+    brandTitle = `${m.nombre}: precios en Uruguay | La Barraquita`;
+    brandH1 = `${m.nombre} en Minas y todo Uruguay`;
+    brandOg = `${m.nombre} — precios en Uruguay`;
+  }
   const body = `
 <section class="wrap encabezado">
   <p class="eyebrow">Marca</p>
-  <h1 class="display">${esc(m.nombre)} en Minas y todo Uruguay</h1>
+  <h1 class="display">${esc(brandH1)}</h1>
   <p class="lead">${esc(m.desc)}</p>
   <p class="lead">Todas las presentaciones de <b>${esc(m.nombre)}</b> que tenemos en stock, con precio actualizado. ${cats.length === 1 ? "Línea de " + cats[0].toLowerCase() + "." : "Líneas de " + cats.join(" y ").toLowerCase() + "."} Comprala en La Barraquita, Intendente Lois 523, Minas (Lavalleja), con envío en el día a todo el país y venta por mayor y por menor.</p>
   <p class="conteo">${m.items.length} presentaciones disponibles</p>
@@ -783,16 +1280,16 @@ marcas.forEach(function(m){
 </section>
 `;
   write("marcas/" + m.slug + "/index.html", layout({
-    title: `${m.nombre}: precios y presentaciones | La Barraquita`,
-    ogTitle: `${m.nombre} — precios en La Barraquita`,
-    desc: `${m.nombre} en La Barraquita (Minas, Lavalleja): ${m.items.length} presentaciones con precio actualizado y envío en el día a todo Uruguay.`,
+    title: brandTitle,
+    ogTitle: brandOg,
+    desc: `${brandH1}: ${m.items.length} presentaciones con precio actualizado en La Barraquita y envío en el día a todo Uruguay.`,
     url: m.url,
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
       {
         "@type": "CollectionPage",
         "@id": SITE + m.url + "#pagina",
-        "name": m.nombre + " — La Barraquita",
+        "name": brandH1,
         "isPartOf": { "@id": SITE + "/#sitio" },
         "mainEntity": {
           "@type": "ItemList",
@@ -972,7 +1469,7 @@ ${otras.length ? `<section class="wrap bloque">
 <section class="wrap encabezado">
   <p class="eyebrow">Consejos</p>
   <h1 class="display">Guías para alimentar bien a tus animales</h1>
-  <p class="lead">Lo que aprendimos en más de 20 años vendiendo raciones en Minas, explicado simple: cuánto darle, qué línea elegir, cómo alimentar a las gallinas y qué harina usar.</p>
+  <p class="lead">Lo que aprendimos en más de 20 años vendiendo comida y raciones en Minas, explicado simple: cómo elegir comida para perros y gatos castrados, piedras sanitarias, cuánta ración dar, gallinas ponedoras y harinas.</p>
 </section>
 <section class="wrap bloque">
   <ul class="guia-lista">
@@ -981,9 +1478,9 @@ ${otras.length ? `<section class="wrap bloque">
 </section>
 `;
   write("guias/index.html", layout({
-    title: "Guías: cuánta ración dar, qué línea elegir y más | La Barraquita",
-    ogTitle: "Guías y consejos — La Barraquita",
-    desc: "Guías prácticas de La Barraquita: cuánta ración dar, qué línea elegir, alimentación de gallinas ponedoras y qué harina usar.",
+    title: "Guías: comida para perros, gatos, piedras sanitarias y más | La Barraquita",
+    ogTitle: "Guías y consejos de alimentación animal — La Barraquita",
+    desc: "Guías prácticas de La Barraquita: cómo elegir comida para perros y gatos castrados, piedras sanitarias, porciones diarias, gallinas ponedoras y harinas.",
     url: "/guias/",
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -1042,6 +1539,7 @@ const podados = pruneDir("catalogo") + pruneDir("marcas") + pruneDir("guias");
     { loc:"/", prio:"1.0", freq:"weekly", img:"/img/og-cover.jpg" },
     { loc:"/catalogo/", prio:"0.9", freq:"weekly" },
     ...Object.values(CATS).map(function(c){ return { loc:"/catalogo/" + c.slug + "/", prio:"0.8", freq:"weekly" }; }),
+    ...subcats.map(function(sc){ return { loc:sc.url, prio:"0.8", freq:"weekly" }; }),
     ...marcas.map(function(m){ return { loc:m.url, prio:"0.7", freq:"weekly" }; }),
     { loc:"/guias/", prio:"0.7", freq:"monthly" },
     ...GUIAS.map(function(g){ return { loc:"/guias/" + g.slug + "/", prio:"0.7", freq:"monthly" }; }),
@@ -1101,7 +1599,7 @@ window.LB_CATS = ${JSON.stringify(cats)};
   const llms = [
     "# La Barraquita",
     "",
-    "> Raciones balanceadas para perros, gatos y animales de granja, granos a granel, sanidad animal y harinas de trigo en Minas, Lavalleja, Uruguay. Negocio familiar desde 2002, único avalado por el MGAP en la zona, con flota propia y envíos en el día a todo el país.",
+    "> Comida y raciones balanceadas para perros, gatos y animales de granja, piedras sanitarias para gatos, granos a granel, sanidad animal y harinas de trigo en Minas, Lavalleja y todo Uruguay. Negocio familiar desde 2002, único avalado por el MGAP en la zona, con flota propia y envíos en el día a todo el país.",
     "",
     "## Datos del negocio",
     "- **Nombre:** La Barraquita (La Barraquita Raciones Balanceadas)",
@@ -1123,7 +1621,12 @@ window.LB_CATS = ${JSON.stringify(cats)};
     ...Object.keys(CATS).map(function(k){
       const c = CATS[k];
       const n = (porCat[k] || []).length;
-      return `- [${c.label} (${n} productos)](${SITE}/catalogo/${c.slug}/): ${c.h1}`;
+      return `- [${c.footLabel} (${n} productos)](${SITE}/catalogo/${c.slug}/): ${c.h1}`;
+    }),
+    "",
+    "## Subcategorías destacadas",
+    ...subcats.map(function(sc){
+      return `- [${sc.label} (${sc.items.length} productos)](${SITE}${sc.url}): ${sc.h1}`;
     }),
     "",
     "## Marcas principales",
@@ -1141,8 +1644,9 @@ window.LB_CATS = ${JSON.stringify(cats)};
     "- [Preguntas frecuentes](" + SITE + "/preguntas-frecuentes/): Pedidos, envíos, formas de pago, venta por mayor y asesoramiento",
     "- [Política de cambios y devoluciones](" + SITE + "/politica-de-devoluciones/): Plazo de " + DIAS_DEVOLUCION + " días corridos, condiciones y reembolsos",
     "",
-    "## Catálogo detallado para asistentes e IA",
+    "## Catálogo detallado y feeds estructurados",
     "- [llms-full.txt](" + SITE + "/llms-full.txt): Ficha completa con los " + items.length + " SKUs, presentaciones, precios en UYU/USD, precio por kg, marcas, descripciones y URLs directas.",
+    "- [feed-productos.xml](" + SITE + "/feed-productos.xml): Feed XML de productos (formato Google Merchant Center RSS 2.0) con precios confirmados, disponibilidad y peso.",
     ""
   ].join("\n");
   write("llms.txt", llms);
@@ -1158,6 +1662,12 @@ window.LB_CATS = ${JSON.stringify(cats)};
     "- **Pagos:** Efectivo, transferencia bancaria, tarjetas de crédito y débito. Los productos de granja, granos y harinas cotizan en USD y pueden abonarse en pesos al tipo de cambio del día.",
     "- **Precios:** Valores de referencia sujetos a actualización; se confirman stock y precio por WhatsApp al " + TEL_WA + ".",
     "- **Devoluciones:** " + DIAS_DEVOLUCION + " días corridos desde la entrega (" + SITE + "/politica-de-devoluciones/).",
+    "",
+    "## Subcategorías destacadas (" + subcats.length + ")",
+    "",
+    ...subcats.map(function(sc){
+      return `- **${sc.label}** (${sc.items.length} productos) — ${SITE}${sc.url} — ${sc.desc}`;
+    }),
     "",
     "## Catálogo completo (" + items.length + " productos)",
     ""
@@ -1204,11 +1714,99 @@ window.LB_CATS = ${JSON.stringify(cats)};
   write("llms-full.txt", fullLines.join("\n"));
 }
 
+/* ── 10d. Feed XML para Google Merchant Center (/feed-productos.xml) ─ */
+let feedCount = 0;
+{
+  function googleProductCategory(it){
+    if(it.cat === "perro") return "Animals & Pet Supplies > Pet Supplies > Dog Supplies > Dog Food";
+    if(it.cat === "gato"){
+      return it.esPiedra
+        ? "Animals & Pet Supplies > Pet Supplies > Cat Supplies > Cat Litter"
+        : "Animals & Pet Supplies > Pet Supplies > Cat Supplies > Cat Food";
+    }
+    if(it.cat === "granja"){
+      if(/ponedora|pollito|pollo/i.test(it.name)) return "Animals & Pet Supplies > Pet Supplies > Bird Supplies > Bird Food";
+      if(/conejo/i.test(it.name)) return "Animals & Pet Supplies > Pet Supplies > Small Animal Supplies > Small Animal Food";
+      return "Animals & Pet Supplies";
+    }
+    if(it.cat === "granos") return "Animals & Pet Supplies";
+    if(it.cat === "cuidado"){
+      if(/veneno|cucaracha|hormiga/i.test(it.name)) return "Home & Garden > Lawn & Garden > Pest Control > Pesticides";
+      if(/simparica|pipeta|antiparasit|pulgas/i.test(it.name)) return "Animals & Pet Supplies > Pet Supplies > Pet Flea & Tick Control";
+      return "Animals & Pet Supplies > Pet Supplies";
+    }
+    if(it.cat === "harina") return "Food, Beverages & Tobacco > Food Items > Cooking & Baking Ingredients > Flour";
+    return "Animals & Pet Supplies";
+  }
+
+  function productType(it){
+    if(it.cat === "perro"){
+      if(/cachorr|baby/i.test(it.name)) return "Perros > Comida para cachorros";
+      if(/pequeñ|pequen|small/i.test(it.name)) return "Perros > Razas pequeñas";
+      if(/light|senior/i.test(it.name)) return "Perros > Light y senior";
+      return "Perros > Comida para perros";
+    }
+    if(it.cat === "gato"){
+      if(it.esPiedra) return "Gatos > Piedras sanitarias";
+      if(/castrad/i.test(it.name)) return "Gatos > Comida para gatos castrados";
+      return "Gatos > Comida para gatos";
+    }
+    if(it.cat === "granja") return "Granja > Raciones para granja";
+    if(it.cat === "granos") return "Granos > Granos a granel";
+    if(it.cat === "cuidado") return "Sanidad > Antiparasitarios y control de plagas";
+    if(it.cat === "harina") return "Harinas > Harina de trigo";
+    return it.cat_label;
+  }
+
+  const priced = items.filter(function(it){ return it.price !== null && it.price !== undefined; });
+  feedCount = priced.length;
+
+  const feedItems = priced.map(function(it){
+    const brand = it.marca || it.marcaSinPagina;
+    const presParsed = parsePres(it.pres);
+    const descFull = `${it.desc || it.tipo + "."}${it.pres ? " Presentación de " + it.pres + "." : ""} Disponible en La Barraquita, Minas, Lavalleja, con envío en el día a todo Uruguay.`;
+    const priceStr = `${Number(it.price).toFixed(2)} ${it.cur}`;
+    const lines = [
+      "    <item>",
+      `      <g:id>${escXml(it.id)}</g:id>`,
+      `      <g:title>${escXml(it.titulo)}</g:title>`,
+      `      <g:description>${escXml(descFull)}</g:description>`,
+      `      <g:link>${escXml(SITE + it.url)}</g:link>`,
+      `      <g:image_link>${escXml(SITE + (it.img || "/img/og-cover.jpg"))}</g:image_link>`,
+      "      <g:availability>in_stock</g:availability>",
+      "      <g:condition>new</g:condition>",
+      `      <g:price>${escXml(priceStr)}</g:price>`
+    ];
+    if(brand) lines.push(`      <g:brand>${escXml(brand)}</g:brand>`);
+    lines.push(`      <g:product_type>${escXml(productType(it))}</g:product_type>`);
+    lines.push(`      <g:google_product_category>${escXml(googleProductCategory(it))}</g:google_product_category>`);
+    if(presParsed.tipo === "peso" && presParsed.kg > 0){
+      lines.push(`      <g:shipping_weight>${presParsed.kg} kg</g:shipping_weight>`);
+    }
+    lines.push("    </item>");
+    return lines.join("\n");
+  }).join("\n");
+
+  const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>La Barraquita — Catálogo de productos</title>
+    <link>${SITE}/</link>
+    <description>Comida y raciones para perros, gatos y granja, piedras sanitarias, granos a granel, sanidad animal y harinas en Minas y todo Uruguay.</description>
+${feedItems}
+  </channel>
+</rss>
+`;
+  write("feed-productos.xml", feedXml);
+}
+
 /* ── 11. Resumen ──────────────────────────────────────────────────── */
 console.log("Fichas de producto : " + items.length);
 console.log("Categorías         : " + Object.keys(CATS).length);
+console.log("Subcategorías      : " + subcats.length + " (" + subcats.map(function(sc){ return sc.cat_slug + "/" + sc.slug + "×" + sc.items.length; }).join(", ") + ")");
 console.log("Marcas             : " + marcas.length + " (" + marcas.map(function(m){ return m.nombre + "×" + m.items.length; }).join(", ") + ")");
 console.log("Guías              : " + GUIAS.length + " · FAQ: " + FAQ.length + " preguntas");
+console.log("Feed Merchant XML  : " + feedCount + " productos (/feed-productos.xml)");
 console.log("Páginas podadas    : " + podados);
 console.log("GEO                : llms.txt + llms-full.txt + 404.html");
 console.log("URLs en sitemap    : " + (fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").match(/<url>/g) || []).length);

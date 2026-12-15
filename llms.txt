@@ -1,6 +1,6 @@
 # La Barraquita
 
-> Raciones balanceadas para perros, gatos y animales de granja, granos a granel, sanidad animal y harinas de trigo en Minas, Lavalleja, Uruguay. Negocio familiar desde 2002, único avalado por el MGAP en la zona, con flota propia y envíos en el día a todo el país.
+> Comida y raciones balanceadas para perros, gatos y animales de granja, piedras sanitarias para gatos, granos a granel, sanidad animal y harinas de trigo en Minas, Lavalleja y todo Uruguay. Negocio familiar desde 2002, único avalado por el MGAP en la zona, con flota propia y envíos en el día a todo el país.
 
 ## Datos del negocio
 - **Nombre:** La Barraquita (La Barraquita Raciones Balanceadas)
@@ -19,12 +19,20 @@
 
 ## Catálogo por categoría (116 productos)
 - [Catálogo completo con precios](https://labarraquita.com.uy/catalogo/): Todos los productos organizados por rubro
-- [Perros (58 productos)](https://labarraquita.com.uy/catalogo/perros/): Raciones y alimento balanceado para perros
-- [Gatos (21 productos)](https://labarraquita.com.uy/catalogo/gatos/): Raciones y alimento balanceado para gatos
-- [Granja (15 productos)](https://labarraquita.com.uy/catalogo/granja/): Raciones para animales de granja
-- [Granos (4 productos)](https://labarraquita.com.uy/catalogo/granos/): Granos e insumos a granel
-- [Sanidad (11 productos)](https://labarraquita.com.uy/catalogo/sanidad/): Sanidad animal y control de plagas
-- [Harinas (7 productos)](https://labarraquita.com.uy/catalogo/harinas/): Harina de trigo por bolsa y por pack
+- [Comida y raciones para perros (58 productos)](https://labarraquita.com.uy/catalogo/perros/): Comida y raciones para perros en Minas y todo Uruguay
+- [Comida y piedras para gatos (21 productos)](https://labarraquita.com.uy/catalogo/gatos/): Comida para gatos, raciones y piedras sanitarias
+- [Raciones para granja (15 productos)](https://labarraquita.com.uy/catalogo/granja/): Raciones para animales de granja en Minas y Uruguay
+- [Granos a granel (4 productos)](https://labarraquita.com.uy/catalogo/granos/): Granos a granel: maíz, avena y arroz por bolsa
+- [Sanidad y antiparasitarios (11 productos)](https://labarraquita.com.uy/catalogo/sanidad/): Sanidad animal, antiparasitarios y control de plagas
+- [Harinas por bolsa (7 productos)](https://labarraquita.com.uy/catalogo/harinas/): Harina de trigo por bolsa de 25 kg y por pack
+
+## Subcategorías destacadas
+- [Comida para cachorros (5 productos)](https://labarraquita.com.uy/catalogo/perros/cachorros/): Comida para perros cachorros
+- [Perros razas pequeñas (8 productos)](https://labarraquita.com.uy/catalogo/perros/razas-pequenas/): Comida para perros de razas pequeñas
+- [Perros light y senior (7 productos)](https://labarraquita.com.uy/catalogo/perros/light-y-senior/): Comida light y senior para perros mayores o con sobrepeso
+- [Bolsas grandes económicas (17 productos)](https://labarraquita.com.uy/catalogo/perros/bolsas-grandes-economicas/): Comida para perros barata y bolsas grandes de 20 a 35 kg
+- [Gatos castrados (5 productos)](https://labarraquita.com.uy/catalogo/gatos/castrados/): Comida para gatos castrados y esterilizados
+- [Piedras sanitarias (6 productos)](https://labarraquita.com.uy/catalogo/gatos/piedras-sanitarias/): Piedras sanitarias para gatos en Minas y Uruguay
 
 ## Marcas principales
 - [Astro (5 presentaciones)](https://labarraquita.com.uy/marcas/astro/)
@@ -51,10 +59,13 @@
 - [Adulto, cachorro, senior, light o razas pequeñas: qué ración elegir](https://labarraquita.com.uy/guias/que-racion-elegir-adulto-cachorro-senior-light/): Qué significa cada línea de ración para perros y cómo elegir la correcta según la edad, el tamaño y el estado de tu perro. Con ejemplos del catálogo.
 - [Cómo alimentar gallinas ponedoras para que pongan más huevos](https://labarraquita.com.uy/guias/alimentacion-gallinas-ponedoras/): Las etapas de la gallina ponedora (pollito, recría, postura fase 1 y fase 2), qué ración va en cada una, cuánto comen por día y los errores más comunes.
 - [Harina 000 vs 0000: cuál usar para pan, pizza y pastelería](https://labarraquita.com.uy/guias/harina-000-vs-0000-cual-usar/): Qué significan los ceros de la harina de trigo, la diferencia entre 00, 000, 0000 e integral, y cuál conviene para cada preparación.
+- [Comida para gatos adultos y castrados: qué ración y piedra sanitaria elegir](https://labarraquita.com.uy/guias/comida-para-gatos-castrados-y-piedras-sanitarias/): Cómo elegir comida para gatos adultos y castrados, porción diaria según peso y qué piedra sanitaria conviene según absorción, olor y rendimiento.
+- [Comida para perros en Uruguay: cómo elegir una ración buena y rendidora por kilo](https://labarraquita.com.uy/guias/comida-para-perros-buena-y-rendidora-uruguay/): Cómo comparar comida para perros en Uruguay por precio por kilo y costo diario: diferencias entre económica, estándar y premium, y bolsas de 20 a 35 kg.
 
 ## Ayuda y políticas
 - [Preguntas frecuentes](https://labarraquita.com.uy/preguntas-frecuentes/): Pedidos, envíos, formas de pago, venta por mayor y asesoramiento
 - [Política de cambios y devoluciones](https://labarraquita.com.uy/politica-de-devoluciones/): Plazo de 10 días corridos, condiciones y reembolsos
 
-## Catálogo detallado para asistentes e IA
+## Catálogo detallado y feeds estructurados
 - [llms-full.txt](https://labarraquita.com.uy/llms-full.txt): Ficha completa con los 116 SKUs, presentaciones, precios en UYU/USD, precio por kg, marcas, descripciones y URLs directas.
+- [feed-productos.xml](https://labarraquita.com.uy/feed-productos.xml): Feed XML de productos (formato Google Merchant Center RSS 2.0) con precios confirmados, disponibilidad y peso.

@@ -378,6 +378,7 @@
   (function(){
     var navRow = document.getElementById("navRow");
     if(!navRow) return;
+    navRow.innerHTML = "";
     var NAV = [
       {label:"Inicio", cat:"todos"},
       {label:"Perros", cat:"perro", sub:[
