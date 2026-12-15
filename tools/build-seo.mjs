@@ -20,7 +20,7 @@ import GUIAS from "./guias.mjs";
 import FICHAS from "./fichas.mjs";
 import {
   bloquePrecio, bloqueRacion, bloqueFichaTecnica, bloqueComparativa,
-  faqProducto, bloqueFaq, precioUnitario, parsePres,
+  faqProducto, bloqueFaq, precioUnitario, parsePres, money,
   bloqueVariantes, familiaDe
 } from "./contenido.mjs";
 
@@ -82,8 +82,8 @@ const MARCAS = [
     desc:"Nhock Premium es una ración brasileña para perros adultos de todas las razas. Su combo de 25 kg + 10 kg de regalo es una de las mejores relaciones precio por kilo en ración premium." },
   { nombre:"Oriunda", re:/^oriunda\b/i,
     desc:"Oriunda es una ración estándar para perros adultos, con buen rendimiento y precio accesible, en bolsas de 7 kg y de 20 kg + 2 kg de regalo." },
-  { nombre:"Hiport Dog", re:/^hiport\b/i,
-    desc:"Hiport Dog es una ración para perros adultos de todas las razas, alimento completo y balanceado, en bolsas de 7 y 20 kg." },
+  { nombre:"Hiprot Dog", re:/^hiprot dog\b/i,
+    desc:"Hiprot Dog es una ración para perros adultos de todas las razas, alimento completo y balanceado, en bolsas de 7 y 20 kg." },
   { nombre:"Macanudo", re:/^macanudo\b/i,
     desc:"Macanudo es una ración económica para perros y gatos adultos, en bolsas chicas de 5 y 7 kg, práctica para un solo animal." },
   { nombre:"Golden", re:/^golden\b/i,
@@ -152,17 +152,66 @@ function precio(p){
 function waHref(texto){
   return "https://wa.me/" + WA + "?text=" + encodeURIComponent(texto);
 }
+function metaDesc(text, max = 160){
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if(clean.length <= max) return clean;
+  const sub = clean.slice(0, max);
+  const lastSentence = Math.max(sub.lastIndexOf(". "), sub.lastIndexOf("! "), sub.lastIndexOf("? "));
+  if(lastSentence >= 110) return sub.slice(0, lastSentence + 1).trim();
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  let head = (space > 60 ? cut.slice(0, space) : cut).replace(/[\s,;:–—·\-(\/]+$/g, "");
+  // Evita cortar dejando una preposición, artículo o conjunción colgada al final
+  const STOP = /^(de|del|la|el|los|las|un|una|unos|unas|y|e|o|u|para|por|con|sin|en|a|al|que|su|sus)$/i;
+  const words = head.split(" ");
+  while(words.length > 4 && STOP.test(words[words.length - 1])){
+    words.pop();
+  }
+  head = words.join(" ").replace(/[\s,;:–—·\-(\/]+$/g, "");
+  return head + "…";
+}
+const escritos = new Set();
 function write(rel, html){
+  const normRel = rel.replace(/\\/g, "/");
+  escritos.add(normRel);
   const dest = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html, "utf8");
+}
+function pruneDir(relDir){
+  const absDir = path.join(ROOT, relDir);
+  if(!fs.existsSync(absDir)) return 0;
+  let removed = 0;
+  function walk(dir){
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for(const ent of entries){
+      const full = path.join(dir, ent.name);
+      if(ent.isDirectory()){
+        walk(full);
+        if(fs.readdirSync(full).length === 0){
+          fs.rmdirSync(full);
+        }
+      } else if(ent.isFile() && ent.name.endsWith(".html")){
+        const rel = path.relative(ROOT, full).replace(/\\/g, "/");
+        if(!escritos.has(rel)){
+          fs.unlinkSync(full);
+          removed++;
+        }
+      }
+    }
+  }
+  walk(absDir);
+  return removed;
 }
 
 /* ── 3. Modelo enriquecido ────────────────────────────────────────── */
 const usados = new Set();
 const items = PRODUCTS.map(function(p){
   const cat = CATS[p.cat];
-  const base = slug(p.name + (p.pres ? " " + p.pres : ""));
+  const nameSlug = slug(p.name);
+  const presSlug = p.pres ? slug(p.pres) : "";
+  const dupPres = !!(presSlug && (nameSlug === presSlug || nameSlug.endsWith("-" + presSlug)));
+  const base = presSlug && !dupPres ? slug(p.name + " " + p.pres) : nameSlug;
   let s = base, n = 2;
   while(usados.has(cat.slug + "/" + s)){ s = base + "-" + (n++); }
   usados.add(cat.slug + "/" + s);
@@ -178,7 +227,7 @@ const items = PRODUCTS.map(function(p){
     slug: s,
     url: "/catalogo/" + cat.slug + "/" + s + "/",
     img: IMGS[p.img] ? "/" + IMGS[p.img] : null,
-    titulo: p.name + (p.pres ? " " + p.pres : ""),
+    titulo: p.pres && !dupPres ? p.name + " " + p.pres : p.name,
     marca: marca ? marca.nombre : null,
     marcaSinPagina: otra ? otra.nombre : null,
     precio: precio(p),
@@ -223,37 +272,42 @@ const marcas = MARCAS.map(function(m){
 
 /* ── 4. Plantilla base ────────────────────────────────────────────── */
 function layout(o){
+  const descClean = metaDesc(o.desc, 160);
   return `<!doctype html>
 <html lang="es-UY">
 <head>
 <meta charset="utf-8">
 <title>${esc(o.title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${esc(o.desc)}">
-<meta name="theme-color" content="#5c1b26">
-<link rel="canonical" href="${SITE}${o.url}">
-<link rel="icon" href="/img/brand-logo.png" type="image/png">
+<meta name="description" content="${esc(descClean)}">
+${o.noindex ? `<meta name="robots" content="noindex">\n` : ""}<meta name="theme-color" content="#5c1b26">
+<meta name="geo.region" content="UY-LA">
+<meta name="geo.placename" content="Minas, Lavalleja, Uruguay">
+<meta name="geo.position" content="-34.3737;-55.2433">
+<meta name="ICBM" content="-34.3737, -55.2433">
+${o.noindex ? "" : `<link rel="canonical" href="${SITE}${o.url}">\n`}<link rel="icon" href="/img/brand-logo.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand-logo.png">
 <meta property="og:type" content="${o.ogType || "website"}">
 <meta property="og:site_name" content="La Barraquita">
 <meta property="og:title" content="${esc(o.ogTitle || o.title)}">
-<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:description" content="${esc(descClean)}">
 <meta property="og:image" content="${SITE}${o.image || "/img/og-cover.jpg"}">
 <meta property="og:url" content="${SITE}${o.url}">
 <meta property="og:locale" content="es_UY">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(o.ogTitle || o.title)}">
-<meta name="twitter:description" content="${esc(o.desc)}">
+<meta name="twitter:description" content="${esc(descClean)}">
 <meta name="twitter:image" content="${SITE}${o.image || "/img/og-cover.jpg"}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/pagina.css">
 <!-- Google Analytics 4 + banner de cookies (el Measurement ID está en js/analytics.js) -->
-<script src="/js/analytics.js"></script>
-<script type="application/ld+json">
+<script defer src="/js/analytics.js"></script>
+<script defer src="/js/cart.js"></script>
+${o.jsonld ? `<script type="application/ld+json">
 ${JSON.stringify(o.jsonld, null, 2)}
-</script>
+</script>` : ""}
 </head>
 <body>
 
@@ -273,7 +327,7 @@ ${JSON.stringify(o.jsonld, null, 2)}
   </div>
 </header>
 
-<nav class="crumbs" aria-label="Migas de pan">
+${o.crumbs && o.crumbs.length ? `<nav class="crumbs" aria-label="Migas de pan">
   <div class="wrap">
     ${o.crumbs.map(function(c, i){
       const last = i === o.crumbs.length - 1;
@@ -281,7 +335,7 @@ ${JSON.stringify(o.jsonld, null, 2)}
                   : `<a href="${c.u}">${esc(c.n)}</a><span class="sep">›</span>`;
     }).join("\n    ")}
   </div>
-</nav>
+</nav>` : ""}
 
 <main>
 ${o.body}
@@ -338,7 +392,31 @@ ${o.body}
 
 /* Mismo @id que el PetStore declarado en index.html; se repite nombre y tipo
    para que cada ficha sea válida por sí sola en el validador de Google. */
-const NEGOCIO = { "@type": ["PetStore", "Store"], "@id": SITE + "/#negocio", "name": "La Barraquita", "url": SITE + "/" };
+const NEGOCIO = {
+  "@type": ["PetStore", "Store"],
+  "@id": SITE + "/#negocio",
+  "name": "La Barraquita",
+  "url": SITE + "/",
+  "telephone": "+598 4442 4021",
+  "areaServed": [
+    { "@type": "City", "name": "Minas" },
+    { "@type": "AdministrativeArea", "name": "Lavalleja" },
+    { "@type": "Country", "name": "Uruguay" }
+  ],
+  "knowsAbout": [
+    "Raciones balanceadas para perros y gatos",
+    "Insumos de granja",
+    "Granos sueltos",
+    "Sanidad animal",
+    "Harinas por bolsa",
+    "Venta por mayor"
+  ],
+  "sameAs": [
+    "https://instagram.com/raciones.labarraquita",
+    "https://facebook.com/raciones.labarraquita",
+    "https://www.google.com/maps?cid=9363126839758373840"
+  ]
+};
 
 /* Política de devoluciones — la pide Google Merchant Center. El plazo tiene que
    coincidir con el que se cargue en Merchant Center y con el texto de la página
@@ -396,12 +474,12 @@ function faqLD(preguntas){
   };
 }
 
-/* Datos del producto para el evento view_item de GA4 (js/analytics.js) */
+/* Datos del producto para el evento view_item de GA4 (js/analytics.js) y carrito compartido (js/cart.js) */
 function gaItemAttrs(it){
   const d = {
     "item-id": it.id, "item-name": it.name, "item-variant": it.pres,
     "item-category": it.cat_label, "item-brand": it.marca || it.marcaSinPagina,
-    "item-price": it.price, "item-currency": it.cur
+    "item-price": it.price, "item-currency": it.cur, "item-img": it.img
   };
   return Object.keys(d)
     .filter(function(k){ return d[k] !== null && d[k] !== undefined && d[k] !== ""; })
@@ -449,20 +527,15 @@ items.forEach(function(it){
   const familia = porFamilia[familiaDe(it.name)];
   const htmlVariantes = familia && familia.length > 1 ? bloqueVariantes(it, familia) : "";
 
-  const desc = `${it.name}${it.pres ? " de " + it.pres : ""} — ${it.precio} en La Barraquita, Minas (Lavalleja). ${it.desc || it.tipo + "."} Envío en el día a todo el país. WhatsApp ${TEL_WA}.`;
-
-  const offer = {
-    "@type": "Offer",
-    "url": SITE + it.url,
-    "priceCurrency": it.cur,
-    "availability": "https://schema.org/InStock",
-    "itemCondition": "https://schema.org/NewCondition",
-    "seller": NEGOCIO,
-    "areaServed": { "@type":"Country", "name":"Uruguay" },
-    "shippingDetails": ENVIO,
-    "hasMerchantReturnPolicy": POLITICA_DEVOLUCION
-  };
-  if(it.price !== null && it.price !== undefined) offer.price = it.price;
+  const extraDesc = (it.desc || (it.tipo + ".")).trim();
+  const candA = `${it.titulo} — ${it.precio} en La Barraquita (Minas, Lavalleja). ${extraDesc} Envío en el día a todo Uruguay.`;
+  const candB = `${it.titulo} — ${it.precio} en La Barraquita, Minas. ${extraDesc} Envío a todo Uruguay.`;
+  const candC = `${it.titulo} — ${it.precio} en La Barraquita (Minas, Lavalleja). ${extraDesc}`;
+  const candD = `${it.titulo} — ${it.precio} en La Barraquita, Minas. ${extraDesc}`;
+  const desc = candA.length <= 160 ? candA
+             : candB.length <= 160 ? candB
+             : candC.length <= 160 ? candC
+             : metaDesc(candD, 160);
 
   const producto = {
     "@type": "Product",
@@ -470,9 +543,22 @@ items.forEach(function(it){
     "name": it.titulo,
     "sku": it.id,
     "category": it.cat_label,
-    "description": `${it.desc || it.tipo + "."}${it.pres ? " Presentación de " + it.pres + "." : ""} Disponible en La Barraquita, Minas, Lavalleja, con envío a todo el Uruguay.`,
-    "offers": offer
+    "description": `${it.desc || it.tipo + "."}${it.pres ? " Presentación de " + it.pres + "." : ""} Disponible en La Barraquita, Minas, Lavalleja, con envío a todo el Uruguay.`
   };
+  if(it.price !== null && it.price !== undefined){
+    producto.offers = {
+      "@type": "Offer",
+      "url": SITE + it.url,
+      "price": it.price,
+      "priceCurrency": it.cur,
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": NEGOCIO,
+      "areaServed": { "@type":"Country", "name":"Uruguay" },
+      "shippingDetails": ENVIO,
+      "hasMerchantReturnPolicy": POLITICA_DEVOLUCION
+    };
+  }
   if(it.img) producto.image = SITE + it.img;
   const marcaLD = it.marca || it.marcaSinPagina;
   if(marcaLD) producto.brand = { "@type":"Brand", "name": marcaLD };
@@ -517,7 +603,13 @@ items.forEach(function(it){
       <p>${esc(it.promo.txt)}</p>
       ${it.promo.img ? `<img src="/${it.promo.img}" alt="Promo ${esc(it.titulo)}: ${esc((it.flag || "regalo").toLowerCase())}" loading="lazy" decoding="async">` : ""}
     </div>` : ""}
-    <a class="btn-wa" href="${waHref(pedido)}" target="_blank" rel="noopener">Pedir por WhatsApp ${TEL_WA}</a>
+    <div class="ficha-acciones">
+      <button type="button" class="btn-add-ficha" data-add-ficha>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Agregar al pedido
+      </button>
+      <a class="btn-wa" href="${waHref(pedido)}" target="_blank" rel="noopener">Pedir por WhatsApp ${TEL_WA}</a>
+    </div>
     <p class="ficha-nota">Coordinás pago y entrega directo por WhatsApp. El precio es de referencia: confirmá stock y valor al hacer el pedido.</p>
     <ul class="ficha-ventajas">
       <li>Envío en el día a todo el país con flota propia</li>
@@ -551,7 +643,7 @@ ${relacionados.length ? `<section class="wrap bloque">
   write("catalogo/" + it.cat_slug + "/" + it.slug + "/index.html", layout({
     title: `${it.titulo} — Precio y envío | La Barraquita`,
     ogTitle: `${it.titulo} · ${it.precio}`,
-    desc: desc.slice(0, 300),
+    desc: desc,
     url: it.url,
     image: it.img || "/img/og-cover.jpg",
     ogType: "product",
@@ -593,7 +685,7 @@ Object.keys(CATS).forEach(function(key){
   write("catalogo/" + c.slug + "/index.html", layout({
     title: `${c.label}: ${lista.length} productos con precio | La Barraquita`,
     ogTitle: `${c.h1} — La Barraquita`,
-    desc: `${c.h1} en La Barraquita, Minas (Lavalleja). ${lista.length} productos con precio, envío en el día a todo el país, por mayor y por menor. WhatsApp ${TEL_WA}.`,
+    desc: `${c.h1} en La Barraquita, Minas (Lavalleja). ${lista.length} productos con precio y envío en el día a todo Uruguay.`,
     url: "/catalogo/" + c.slug + "/",
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -641,7 +733,7 @@ ${Object.keys(CATS).map(function(key){
   write("catalogo/index.html", layout({
     title: `Catálogo de raciones y alimento balanceado | La Barraquita`,
     ogTitle: "Catálogo completo con precios — La Barraquita",
-    desc: `Catálogo completo de La Barraquita: ${items.length} productos con precio — raciones para perros y gatos, granja, granos, sanidad y harinas. Minas, Lavalleja. Envío en el día a todo el país. WhatsApp ${TEL_WA}.`,
+    desc: `Catálogo de La Barraquita: ${items.length} productos con precio en raciones para perros, gatos, granja, granos, sanidad y harinas. Envío a todo Uruguay.`,
     url: "/catalogo/",
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -693,7 +785,7 @@ marcas.forEach(function(m){
   write("marcas/" + m.slug + "/index.html", layout({
     title: `${m.nombre}: precios y presentaciones | La Barraquita`,
     ogTitle: `${m.nombre} — precios en La Barraquita`,
-    desc: `${m.nombre} en La Barraquita, Minas (Lavalleja): ${m.items.length} presentaciones con precio actualizado. Envío en el día a todo el Uruguay, por mayor y por menor. WhatsApp ${TEL_WA}.`,
+    desc: `${m.nombre} en La Barraquita (Minas, Lavalleja): ${m.items.length} presentaciones con precio actualizado y envío en el día a todo Uruguay.`,
     url: m.url,
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -740,7 +832,7 @@ marcas.forEach(function(m){
   write("preguntas-frecuentes/index.html", layout({
     title: "Preguntas frecuentes: envíos, pagos y pedidos | La Barraquita",
     ogTitle: "Preguntas frecuentes — La Barraquita",
-    desc: `Cómo pedir, envíos en el día a todo el Uruguay, formas de pago, venta por mayor, precios en dólares y qué ración elegir. La Barraquita, Minas, Lavalleja. WhatsApp ${TEL_WA}.`,
+    desc: `Cómo pedir, envíos en el día a todo Uruguay, formas de pago, venta por mayor y qué ración elegir en La Barraquita (Minas, Lavalleja).`,
     url: "/preguntas-frecuentes/",
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -805,7 +897,7 @@ marcas.forEach(function(m){
   write("politica-de-devoluciones/index.html", layout({
     title: "Política de cambios y devoluciones | La Barraquita",
     ogTitle: "Cambios y devoluciones — La Barraquita",
-    desc: `Tenés ${DIAS_DEVOLUCION} días desde la entrega para cambiar o devolver tu compra en La Barraquita, Minas. Retiro sin costo y reembolso total por el mismo medio de pago. WhatsApp ${TEL_WA}.`,
+    desc: `Tenés ${DIAS_DEVOLUCION} días corridos desde la entrega para cambiar o devolver tu compra en La Barraquita, Minas. Retiro sin costo y reembolso total.`,
     url: url,
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -891,7 +983,7 @@ ${otras.length ? `<section class="wrap bloque">
   write("guias/index.html", layout({
     title: "Guías: cuánta ración dar, qué línea elegir y más | La Barraquita",
     ogTitle: "Guías y consejos — La Barraquita",
-    desc: "Guías prácticas de La Barraquita: cuánta ración darle a un perro, qué línea elegir según edad y tamaño, cómo alimentar gallinas ponedoras y qué harina usar para cada preparación.",
+    desc: "Guías prácticas de La Barraquita: cuánta ración dar, qué línea elegir, alimentación de gallinas ponedoras y qué harina usar.",
     url: "/guias/",
     crumbs: crumbs,
     jsonld: { "@context":"https://schema.org", "@graph":[
@@ -912,6 +1004,37 @@ ${otras.length ? `<section class="wrap bloque">
     body: body
   }));
 }
+
+/* ── 8e. Página 404 personalizada ─────────────────────────────────── */
+{
+  const wa404 = waHref("Hola La Barraquita! Estaba buscando un producto en la web y no lo encontré. ¿Me ayudan?");
+  const body = `
+<section class="wrap notfound">
+  <p class="eyebrow">Error 404</p>
+  <h1 class="display">No encontramos esa página</h1>
+  <p class="lead">Puede que el producto haya cambiado de presentación o que el enlace esté desactualizado. Podés explorar el catálogo completo, consultar nuestras guías o escribirnos directo por WhatsApp.</p>
+  <div class="notfound-actions">
+    <a class="btn-add-ficha" href="/">Volver al inicio</a>
+    <a class="btn-sec" href="/catalogo/">Ver catálogo completo</a>
+    <a class="btn-sec" href="/guias/">Guías y consejos</a>
+    <a class="btn-wa" href="${wa404}" target="_blank" rel="noopener">WhatsApp ${TEL_WA}</a>
+  </div>
+</section>
+`;
+  write("404.html", layout({
+    title: "Página no encontrada | La Barraquita",
+    ogTitle: "Página no encontrada — La Barraquita",
+    desc: "La página que buscás no existe o cambió de dirección. Visitá el catálogo completo de La Barraquita o escribinos por WhatsApp.",
+    url: "/404.html",
+    noindex: true,
+    crumbs: [{ n: "Inicio", u: "/" }, { n: "Página no encontrada", u: "/404.html" }],
+    jsonld: null,
+    body: body
+  }));
+}
+
+/* ── 8f. Limpieza de páginas obsoletas (SKUs/marcas renombradas) ─── */
+const podados = pruneDir("catalogo") + pruneDir("marcas") + pruneDir("guias");
 
 /* ── 9. Sitemap ───────────────────────────────────────────────────── */
 {
@@ -973,9 +1096,119 @@ window.LB_CATS = ${JSON.stringify(cats)};
   }
 }
 
+/* ── 10c. Archivos GEO: llms.txt y llms-full.txt ────────────────── */
+{
+  const llms = [
+    "# La Barraquita",
+    "",
+    "> Raciones balanceadas para perros, gatos y animales de granja, granos a granel, sanidad animal y harinas de trigo en Minas, Lavalleja, Uruguay. Negocio familiar desde 2002, único avalado por el MGAP en la zona, con flota propia y envíos en el día a todo el país.",
+    "",
+    "## Datos del negocio",
+    "- **Nombre:** La Barraquita (La Barraquita Raciones Balanceadas)",
+    "- **Sitio web:** " + SITE + "/",
+    "- **Dirección:** Intendente Lois 523, Minas, Lavalleja, Uruguay (34.3737° S, 55.2433° W)",
+    "- **Trayectoria:** Negocio familiar desde 2002",
+    "- **Habilitación:** Único comercio de la zona registrado y avalado por el MGAP (Ministerio de Ganadería, Agricultura y Pesca)",
+    "- **Horarios:** Lunes a viernes 8:00–12:30 y 14:00–18:30 · Sábados 8:00–13:00",
+    "- **WhatsApp (pedidos y listas mayoristas):** " + TEL_WA + " (+598 92 109 806)",
+    "- **Teléfono fijo:** 4442 4021 (+598 4442 4021)",
+    "- **Envíos:** Flota propia. En el día sin costo en Minas; en menos de 24 horas al resto de Lavalleja y todo el Uruguay",
+    "- **Modalidad:** Venta por mayor y por menor (consumidores finales, comercios, veterinarias, criaderos y establecimientos rurales)",
+    "- **Medios de pago:** Efectivo, transferencia bancaria y todas las tarjetas de crédito y débito (monedas UYU y USD; granja, granos y harinas cotizan en USD)",
+    "- **Cambios y devoluciones:** " + DIAS_DEVOLUCION + " días corridos desde la entrega, retiro sin costo y reembolso total",
+    "- **Redes y mapa:** [Instagram](https://instagram.com/raciones.labarraquita) · [Facebook](https://facebook.com/raciones.labarraquita) · [Google Maps](https://www.google.com/maps?cid=9363126839758373840)",
+    "",
+    "## Catálogo por categoría (" + items.length + " productos)",
+    "- [Catálogo completo con precios](" + SITE + "/catalogo/): Todos los productos organizados por rubro",
+    ...Object.keys(CATS).map(function(k){
+      const c = CATS[k];
+      const n = (porCat[k] || []).length;
+      return `- [${c.label} (${n} productos)](${SITE}/catalogo/${c.slug}/): ${c.h1}`;
+    }),
+    "",
+    "## Marcas principales",
+    ...marcas.map(function(m){
+      return `- [${m.nombre} (${m.items.length} presentaciones)](${SITE}${m.url})`;
+    }),
+    "",
+    "## Guías prácticas",
+    "- [Todas las guías](" + SITE + "/guias/)",
+    ...GUIAS.map(function(g){
+      return `- [${g.titulo}](${SITE}/guias/${g.slug}/): ${g.desc}`;
+    }),
+    "",
+    "## Ayuda y políticas",
+    "- [Preguntas frecuentes](" + SITE + "/preguntas-frecuentes/): Pedidos, envíos, formas de pago, venta por mayor y asesoramiento",
+    "- [Política de cambios y devoluciones](" + SITE + "/politica-de-devoluciones/): Plazo de " + DIAS_DEVOLUCION + " días corridos, condiciones y reembolsos",
+    "",
+    "## Catálogo detallado para asistentes e IA",
+    "- [llms-full.txt](" + SITE + "/llms-full.txt): Ficha completa con los " + items.length + " SKUs, presentaciones, precios en UYU/USD, precio por kg, marcas, descripciones y URLs directas.",
+    ""
+  ].join("\n");
+  write("llms.txt", llms);
+
+  const fullLines = [
+    "# La Barraquita — Catálogo completo y guía de referencia",
+    "",
+    "> Actualizado el " + HOY + ". Fuente canónica: " + SITE + "/",
+    "> Dirección: Intendente Lois 523, Minas, Lavalleja, Uruguay · WhatsApp: " + TEL_WA + " (+598 92 109 806) · Teléfono: 4442 4021 · Único comercio avalado por el MGAP en la zona · Flota propia con envío en el día en Minas (sin costo) y en menos de 24 h a todo el Uruguay · Venta por mayor y menor.",
+    "",
+    "## Horarios, pagos y políticas",
+    "- **Horarios:** Lunes a viernes 8:00–12:30 y 14:00–18:30; sábados 8:00–13:00.",
+    "- **Pagos:** Efectivo, transferencia bancaria, tarjetas de crédito y débito. Los productos de granja, granos y harinas cotizan en USD y pueden abonarse en pesos al tipo de cambio del día.",
+    "- **Precios:** Valores de referencia sujetos a actualización; se confirman stock y precio por WhatsApp al " + TEL_WA + ".",
+    "- **Devoluciones:** " + DIAS_DEVOLUCION + " días corridos desde la entrega (" + SITE + "/politica-de-devoluciones/).",
+    "",
+    "## Catálogo completo (" + items.length + " productos)",
+    ""
+  ];
+
+  Object.keys(CATS).forEach(function(k){
+    const c = CATS[k];
+    const lista = porCat[k] || [];
+    fullLines.push(`### ${c.label} (${lista.length} productos) — ${SITE}/catalogo/${c.slug}/`);
+    fullLines.push("");
+    lista.forEach(function(it){
+      const pu = precioUnitario(it);
+      const puTxt = pu ? ` (${money(pu.valor, it.cur, it.cur === "USD" ? 2 : 0)}/${pu.abrev})` : "";
+      const brand = it.marca || it.marcaSinPagina;
+      const pres = it.pres ? ` | Presentación: ${it.pres}` : "";
+      const brandTxt = brand ? ` | Marca: ${brand}` : "";
+      const descTxt = it.desc || it.tipo;
+      fullLines.push(`- **${it.name}**${pres} | Precio: ${it.precio}${puTxt}${brandTxt} | Categoría: ${it.cat_label} | ${descTxt} | URL: ${SITE}${it.url}`);
+    });
+    fullLines.push("");
+  });
+
+  fullLines.push("## Marcas con página propia (" + marcas.length + ")");
+  fullLines.push("");
+  marcas.forEach(function(m){
+    fullLines.push(`- **${m.nombre}** (${m.items.length} presentaciones) — ${SITE}${m.url} — ${m.desc}`);
+  });
+  fullLines.push("");
+
+  fullLines.push("## Guías prácticas");
+  fullLines.push("");
+  GUIAS.forEach(function(g){
+    fullLines.push(`- **${g.titulo}** — ${SITE}/guias/${g.slug}/ — ${g.desc}`);
+  });
+  fullLines.push("");
+
+  fullLines.push("## Preguntas frecuentes (" + SITE + "/preguntas-frecuentes/)");
+  fullLines.push("");
+  FAQ.forEach(function(f){
+    fullLines.push(`- **${f.q}** ${f.a}`);
+  });
+  fullLines.push("");
+
+  write("llms-full.txt", fullLines.join("\n"));
+}
+
 /* ── 11. Resumen ──────────────────────────────────────────────────── */
 console.log("Fichas de producto : " + items.length);
 console.log("Categorías         : " + Object.keys(CATS).length);
 console.log("Marcas             : " + marcas.length + " (" + marcas.map(function(m){ return m.nombre + "×" + m.items.length; }).join(", ") + ")");
 console.log("Guías              : " + GUIAS.length + " · FAQ: " + FAQ.length + " preguntas");
+console.log("Páginas podadas    : " + podados);
+console.log("GEO                : llms.txt + llms-full.txt + 404.html");
 console.log("URLs en sitemap    : " + (fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").match(/<url>/g) || []).length);

@@ -1,0 +1,11 @@
+{
+  "name": "labarraquita",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio estático y catálogo SEO/GEO de La Barraquita (Minas, Lavalleja, Uruguay)",
+  "scripts": {
+    "build": "node tools/build-seo.mjs",
+    "check": "node tools/validate.mjs"
+  }
+}

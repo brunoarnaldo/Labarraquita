@@ -4,12 +4,15 @@
 # Control de versiones y herramientas (el packfile de .git rompia el build:
 # 44.5 MiB, sobre el limite de 25 MiB por archivo)
 .git
+.github
 .gitignore
 .assetsignore
 .claude
 .claude-dev-helper
 .wrangler
 node_modules
+package.json
+package-lock.json
 wrangler.jsonc
 
 # Masters de fotos del cliente: quedan en el repo para poder regenerar
@@ -21,5 +24,5 @@ img/*
 !img/caret.svg
 !img/og-cover.jpg
 
-# Generador de páginas SEO (solo se corre en local)
+# Generador y validador de páginas SEO (solo se corren en local/CI)
 tools

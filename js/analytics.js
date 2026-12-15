@@ -129,9 +129,8 @@
 
   /* ── Dónde estaba el link (parámetro "ubicacion") ── */
   var UBICACIONES = [
-    ["#checkout", "carrito"],
+    ["#checkout, .btn-checkout", "carrito"],
     ["a.slide", "oferta"],
-    [".m-single", "vista_rapida"],
     ["#btnMayor, .nav-cta", "mayorista"],
     [".btn-wa", "ficha"],
     [".btn-wa-top", "encabezado"],
@@ -189,18 +188,21 @@
   }
   function banner(){
     if(document.getElementById("lb-cookies")) return;
-    var css = document.createElement("style");
-    css.textContent =
-      "#lb-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;" +
-      "background:#FAF6EF;color:#171210;border:1px solid #ECE3D4;border-radius:14px;padding:16px 18px;" +
-      "box-shadow:0 18px 40px -18px rgba(23,18,16,.45);font:500 .9rem/1.45 'Libre Franklin',system-ui,sans-serif}" +
-      "#lb-cookies p{margin:0 0 12px}" +
-      "#lb-cookies .lbc-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}" +
-      "#lb-cookies button{font:700 .88rem 'Libre Franklin',system-ui,sans-serif;border-radius:999px;padding:9px 18px;cursor:pointer;border:2px solid #5C1B26}" +
-      "#lb-cookies .lbc-no{background:transparent;color:#5C1B26}" +
-      "#lb-cookies .lbc-si{background:#5C1B26;color:#fff}" +
-      "#lb-cookies .lbc-si:hover{background:#7A2432;border-color:#7A2432}";
-    document.head.appendChild(css);
+    if(!document.getElementById("lb-cookie-style")){
+      var css = document.createElement("style");
+      css.id = "lb-cookie-style";
+      css.textContent =
+        "#lb-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;" +
+        "background:#FAF6EF;color:#171210;border:1px solid #ECE3D4;border-radius:14px;padding:16px 18px;" +
+        "box-shadow:0 18px 40px -18px rgba(23,18,16,.45);font:500 .9rem/1.45 'Libre Franklin',system-ui,sans-serif}" +
+        "#lb-cookies p{margin:0 0 12px}" +
+        "#lb-cookies .lbc-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}" +
+        "#lb-cookies button{font:700 .88rem 'Libre Franklin',system-ui,sans-serif;border-radius:999px;padding:9px 18px;cursor:pointer;border:2px solid #5C1B26}" +
+        "#lb-cookies .lbc-no{background:transparent;color:#5C1B26}" +
+        "#lb-cookies .lbc-si{background:#5C1B26;color:#fff}" +
+        "#lb-cookies .lbc-si:hover{background:#7A2432;border-color:#7A2432}";
+      document.head.appendChild(css);
+    }
     var d = document.createElement("div");
     d.id = "lb-cookies";
     d.setAttribute("role", "dialog");

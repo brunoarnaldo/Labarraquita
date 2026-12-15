@@ -8,6 +8,17 @@
 /catalogo /catalogo/ 301
 /guias /guias/ 301
 /preguntas-frecuentes /preguntas-frecuentes/ 301
+/politica-de-devoluciones /politica-de-devoluciones/ 301
+
+# Correcciones de slugs (conservan el SEO histórico sin enlaces rotos)
+/marcas/hiport-dog /marcas/hiprot-dog/ 301
+/marcas/hiport-dog/ /marcas/hiprot-dog/ 301
+/catalogo/perros/hiport-dog-adultos-7-kg /catalogo/perros/hiprot-dog-adultos-7-kg/ 301
+/catalogo/perros/hiport-dog-adultos-7-kg/ /catalogo/perros/hiprot-dog-adultos-7-kg/ 301
+/catalogo/perros/hiport-dog-adultos-20-kg /catalogo/perros/hiprot-dog-adultos-20-kg/ 301
+/catalogo/perros/hiport-dog-adultos-20-kg/ /catalogo/perros/hiprot-dog-adultos-20-kg/ 301
+/catalogo/sanidad/antiparasitario-pipeta-pipeta /catalogo/sanidad/antiparasitario-pipeta/ 301
+/catalogo/sanidad/antiparasitario-pipeta-pipeta/ /catalogo/sanidad/antiparasitario-pipeta/ 301
 
 # /index.html -> carpeta con barra final
 /:a/index.html /:a/ 301

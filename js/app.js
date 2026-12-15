@@ -80,7 +80,7 @@
 
   var IMGS = {"g01": "img/web/atacama-castrados.jpg", "g02": "img/web/frost-castrados.jpg", "g03": "img/web/famil-premium-gatos.jpg", "g05": "img/web/le-roy-premium-carne.jpg", "g06": "img/web/le-roy-premium.jpg", "g07": "img/web/hiprot-cat-premium.jpg", "g08": "img/web/macanudo-cat.jpg", "g09": "img/web/connie-gatos.jpg", "g11": "img/web/criolla-gatos.jpg", "g12": "img/web/equilibrio-gatos.jpg", "g13": "img/web/monkcat-piedra-sanitaria.jpg", "g14": "img/web/stonecat-piedra-sanitaria.jpg", "g15": "img/web/connie-piedra-sanitaria.jpg", "g16": "img/web/trigato-piedra-sanitaria.jpg", "g17": "img/web/the-best-piedra-sanitaria.jpg", "g18": "img/web/sepicat-piedra-sanitaria.jpg", "p01": "img/web/connie-adultos.jpg", "p04": "img/web/prot-adultos.jpg", "p05": "img/web/criolla-adultos.jpg", "p06": "img/web/criolla-adultos-p06.jpg", "p07": "img/web/criolla-cachorros.jpg", "p08": "img/web/old-prince-adulto.jpg", "p09": "img/web/nhock-premium.jpg", "p10": "img/web/nhock-premium-p10.jpg", "p11": "img/web/atacama-adultos.jpg", "p12": "img/web/macanudo.jpg", "p13": "img/web/astro-razas-pequenas.jpg", "p14": "img/web/astro-razas-pequenas-p14.jpg", "p15": "img/web/astro-senior.jpg", "p16": "img/web/astro-senior-p16.jpg", "p17": "img/web/astro-adultos.jpg", "p19": "img/web/oriunda-adultos.jpg", "p20": "img/web/oriunda-adultos-p20.jpg", "p21": "img/web/bandido-s.jpg", "p22": "img/web/fridy.jpg", "p23": "img/web/hiport-dog-adultos.jpg", "p24": "img/web/hiport-dog-adultos-p24.jpg", "p25": "img/web/bravo-light.jpg", "p26": "img/web/bravo-light-p26.jpg", "p27": "img/web/bravo-baby.jpg", "p28": "img/web/bravo-baby-p28.jpg", "p29": "img/web/bravo-razas-pequenas.jpg", "p30": "img/web/bravo-original.jpg", "p31": "img/web/famil-premium-perros.jpg", "p32": "img/web/nero-original.jpg", "p33": "img/web/frost-light-razas-pequenas.jpg", "p34": "img/web/frost-razas-pequenas.jpg", "p35": "img/web/frost-razas-pequenas-p35.jpg", "p36": "img/web/frost-razas-grandes.jpg", "p37": "img/web/frost-cachorros.jpg", "p38": "img/web/pedigree-adulto.jpg", "p39": "img/web/gran-plus.jpg", "p40": "img/web/equilibrio-razas-pequenas.jpg", "p41": "img/web/equilibrio-razas-medianas.jpg", "p42": "img/web/equilibrio-razas-medianas-p42.jpg", "p43": "img/web/natural-dog.jpg", "p44": "img/web/lager-adultos.jpg", "p45": "img/web/primocao.jpg", "p46": "img/web/dogui-adultos.jpg", "p47": "img/web/charrua-adultos.jpg", "p48": "img/web/the-golden-choice.jpg", "p49": "img/web/rex-adultos.jpg", "f01": "img/web/ponedora-granulada-fase-1.jpg", "f02": "img/web/ponedora-molida-fase-2.jpg", "f03": "img/web/ponedora-granulada-fase-2.jpg", "f04": "img/web/ponedora-recria.jpg", "f05": "img/web/pollito-bebe.jpg", "f06": "img/web/pollo-terminacion.jpg", "f07": "img/web/mantenimiento-vacunos.jpg", "f08": "img/web/terneros.jpg", "f09": "img/web/cerdos-engorde.jpg", "f10": "img/web/lechones.jpg", "f11": "img/web/cerdas-gestantes-y-lactantes.jpg", "f12": "img/web/ovinos.jpg", "f13": "img/web/conejos.jpg", "s01": "img/web/arroz.jpg", "s02": "img/web/maiz-entero.jpg", "s03": "img/web/maiz-quebrado.jpg", "s04": "img/web/avena-para-caballos.jpg", "f14": "img/web/suplemento-proteico.jpg", "f15": "img/web/suplemento-vitaminico.jpg", "c01": "img/web/antiparasitario-pipeta.jpg", "c02": "img/web/simparica-trio-510-kg.jpg", "c03": "img/web/simparica-trio-2040-kg.jpg", "c04": "img/web/simparica-trio-1020-kg.jpg", "c05": "img/web/simparica-trio-4060-kg.jpg", "c06": "img/web/finn-gel-veneno-para-cucarachas.jpg", "c07": "img/web/antiparasitario-interno-y-externo.jpg", "c08": "img/web/veneno-hormigas-granulado.jpg", "c09": "img/web/veneno-hormigas-en-polvo.jpg", "c10": "img/web/auxiliar-educativo.jpg", "c11": "img/web/mata-pulgas-y-garrapatas.jpg", "h01": "img/web/harina-de-trigo.jpg", "h02": "img/web/harina-de-trigo-0000.jpg", "h03": "img/web/harina-de-trigo-000.jpg", "h04": "img/web/harina-de-trigo-00.jpg", "h05": "img/web/harina-de-trigo-integral.jpg", "h06": "img/web/harina-uruguay-0000-pack.jpg", "g04": "img/web/le-roy-premium-gato.jpg", "g10": "img/web/prot-gatos.jpg", "p02": "img/web/connie-adultos-25kg.jpg", "p03": "img/web/prot-adultos-8kg.jpg", "p18": "img/web/falucho.jpg", "h07": "img/web/harina-primor-0000-pack.jpg", "g19": "img/web/golden-gatos-castrados.jpg", "g20": "img/web/premier-gatos-castrados.jpg", "p50": "img/web/golden-special-adultos.jpg", "p51": "img/web/golden-senior.jpg", "p52": "img/web/vagoneta-adultos.jpg", "p53": "img/web/estampa-criadores.jpg", "p54": "img/ofertas/frost-razas-grandes-colchoneta.jpg", "g21": "img/web/nativa-gato-adulto-castrado.jpg", "p55": "img/web/nativa-adulto-all-breeds.jpg", "p56": "img/web/nativa-cachorros-all-breeds.jpg", "p57": "img/web/nativa-adulto-small-breeds.jpg", "p58": "img/web/nativa-senior-light-all-breeds.jpg"};
 
-  var PRODUCTS = [{"id": "g01", "cat": "gato", "name": "Atacama Castrados", "pres": "10 kg", "price": 1785, "cur": "UYU", "img": "g01"}, {"id": "g02", "cat": "gato", "name": "Frost Castrados", "pres": "7,5 kg + 1 kg", "price": 2340, "cur": "UYU", "img": "g02"}, {"id": "g03", "cat": "gato", "name": "Fámil Premium Gatos", "pres": "10 kg + 1 kg", "price": 1450, "cur": "UYU", "img": "g03"}, {"id": "g04", "cat": "gato", "name": "Le Roy Premium", "pres": "10,1 kg", "price": 1470, "cur": "UYU", "img": "g04"}, {"id": "g05", "cat": "gato", "name": "Le Roy Premium Carne", "pres": "10,1 kg", "price": 2540, "cur": "UYU", "img": "g05"}, {"id": "g06", "cat": "gato", "name": "Le Roy Premium", "pres": "10,1 kg + 1 kg", "price": 1470, "cur": "UYU", "img": "g06"}, {"id": "g07", "cat": "gato", "name": "Hiprot Cat Premium", "pres": "5 kg", "price": 590, "cur": "UYU", "img": "g07"}, {"id": "g08", "cat": "gato", "name": "Macanudo Cat", "pres": "5 kg", "price": 470, "cur": "UYU", "img": "g08"}, {"id": "g09", "cat": "gato", "name": "Connie Gatos", "pres": "9 kg", "price": 975, "cur": "UYU", "img": "g09"}, {"id": "g10", "cat": "gato", "name": "Prot Gatos", "pres": "8 kg", "price": 690, "cur": "UYU", "img": "g10"}, {"id": "g11", "cat": "gato", "name": "Criolla Gatos", "pres": "7 kg", "price": 620, "cur": "UYU", "img": "g11"}, {"id": "g12", "cat": "gato", "name": "Equilibrio Gatos", "pres": "7 kg + 750 g", "price": 2147, "cur": "UYU", "img": "g12"}, {"id": "g13", "cat": "gato", "name": "Monkcat Piedra Sanitaria", "pres": "4 kg", "price": 190, "cur": "UYU", "img": "g13"}, {"id": "g14", "cat": "gato", "name": "Stonecat Piedra Sanitaria", "pres": "4 kg", "price": 350, "cur": "UYU", "img": "g14"}, {"id": "g15", "cat": "gato", "name": "Connie Piedra Sanitaria", "pres": "3.8 L", "price": 297, "cur": "UYU", "img": "g15"}, {"id": "g16", "cat": "gato", "name": "Trigato Piedra Sanitaria", "pres": "2.5 kg", "price": 406, "cur": "UYU", "img": "g16"}, {"id": "g17", "cat": "gato", "name": "The Best Piedra Sanitaria", "pres": "1.8 kg", "price": 102, "cur": "UYU", "img": "g17"}, {"id": "g18", "cat": "gato", "name": "Sepicat Piedra Sanitaria", "pres": "6 kg", "price": 490, "cur": "UYU", "img": "g18"}, {"id": "g19", "cat": "gato", "name": "Golden Gatos Castrados", "pres": "10,1 kg", "price": 1930, "cur": "UYU", "img": "g19"}, {"id": "g20", "cat": "gato", "name": "Premier Gatos Castrados", "pres": "7,5 kg", "price": 1783, "cur": "UYU", "img": "g20"}, {"id": "g21", "cat": "gato", "name": "Nativa Gato Adulto Castrado", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "g21", "flag": "Nuevo"}, {"id": "p01", "cat": "perro", "name": "Connie Adultos", "pres": "8 kg", "price": 670, "cur": "UYU", "img": "p01"}, {"id": "p02", "cat": "perro", "name": "Connie Adultos", "pres": "25 kg", "price": 1580, "cur": "UYU", "img": "p02"}, {"id": "p03", "cat": "perro", "name": "Prot Adultos", "pres": "8 kg", "price": 515, "cur": "UYU", "img": "p03"}, {"id": "p04", "cat": "perro", "name": "Prot Adultos", "pres": "20 kg + 3 kg", "price": 1193, "cur": "UYU", "img": "p04"}, {"id": "p05", "cat": "perro", "name": "Criolla Adultos", "pres": "7 kg", "price": 426, "cur": "UYU", "img": "p05"}, {"id": "p06", "cat": "perro", "name": "Criolla Adultos", "pres": "25 kg + 7 kg", "price": 1500, "cur": "UYU", "img": "p06"}, {"id": "p07", "cat": "perro", "name": "Criolla Cachorros", "pres": "7 kg", "price": 601, "cur": "UYU", "img": "p07"}, {"id": "p08", "cat": "perro", "name": "Old Prince Adulto", "pres": "15 kg + 3 kg", "price": 2295, "cur": "UYU", "img": "p08"}, {"id": "p09", "cat": "perro", "name": "Nhock Premium", "pres": "15 kg", "price": 990, "cur": "UYU", "img": "p09"}, {"id": "p10", "cat": "perro", "name": "Nhock Premium", "pres": "25 kg + 10 kg", "price": 1855, "cur": "UYU", "img": "p10"}, {"id": "p11", "cat": "perro", "name": "Atacama Adultos", "pres": "20 kg + 2 kg", "price": 2940, "cur": "UYU", "img": "p11"}, {"id": "p12", "cat": "perro", "name": "Macanudo", "pres": "7 kg", "price": 329, "cur": "UYU", "img": "p12"}, {"id": "p13", "cat": "perro", "name": "Astro Razas Pequeñas", "pres": "7 kg", "price": 1444, "cur": "UYU", "img": "p13"}, {"id": "p14", "cat": "perro", "name": "Astro Razas Pequeñas", "pres": "14 kg", "price": 2741, "cur": "UYU", "img": "p14"}, {"id": "p15", "cat": "perro", "name": "Astro Senior", "pres": "7 kg", "price": 1440, "cur": "UYU", "img": "p15"}, {"id": "p16", "cat": "perro", "name": "Astro Senior", "pres": "14 kg + 2 kg", "price": 2708, "cur": "UYU", "img": "p16"}, {"id": "p17", "cat": "perro", "name": "Astro Adultos", "pres": "14 kg + 3 kg", "price": 2258, "cur": "UYU", "img": "p17"}, {"id": "p18", "cat": "perro", "name": "Falucho", "pres": "7 kg", "price": 325, "cur": "UYU", "img": "p18"}, {"id": "p19", "cat": "perro", "name": "Oriunda Adultos", "pres": "7 kg", "price": 325, "cur": "UYU", "img": "p19"}, {"id": "p20", "cat": "perro", "name": "Oriunda Adultos", "pres": "20 kg + 2 kg", "price": 950, "cur": "UYU", "img": "p20"}, {"id": "p21", "cat": "perro", "name": "Bandido's", "pres": "7 kg", "price": 335, "cur": "UYU", "img": "p21"}, {"id": "p22", "cat": "perro", "name": "Fridy", "pres": "7 kg", "price": 328, "cur": "UYU", "img": "p22"}, {"id": "p23", "cat": "perro", "name": "Hiport Dog Adultos", "pres": "7 kg", "price": 535, "cur": "UYU", "img": "p23"}, {"id": "p24", "cat": "perro", "name": "Hiport Dog Adultos", "pres": "20 kg", "price": 1165, "cur": "UYU", "img": "p24"}, {"id": "p25", "cat": "perro", "name": "Bravo Light", "pres": "10 kg", "price": 1150, "cur": "UYU", "img": "p25"}, {"id": "p26", "cat": "perro", "name": "Bravo Light", "pres": "15 kg + 2 kg", "price": 1600, "cur": "UYU", "img": "p26"}, {"id": "p27", "cat": "perro", "name": "Bravo Baby", "pres": "10 kg + 1 kg", "price": 1250, "cur": "UYU", "img": "p27"}, {"id": "p28", "cat": "perro", "name": "Bravo Baby", "pres": "15 kg + 2 kg", "price": 1665, "cur": "UYU", "img": "p28"}, {"id": "p29", "cat": "perro", "name": "Bravo Razas Pequeñas", "pres": "10 kg + 1 kg", "price": 1200, "cur": "UYU", "img": "p29"}, {"id": "p30", "cat": "perro", "name": "Bravo Original", "pres": "15 kg", "price": 1365, "cur": "UYU", "img": "p30"}, {"id": "p31", "cat": "perro", "name": "Fámil Premium Perros", "pres": "15 kg", "price": 1335, "cur": "UYU", "img": "p31"}, {"id": "p32", "cat": "perro", "name": "Nero Original", "pres": "25 kg", "price": 2003, "cur": "UYU", "img": "p32"}, {"id": "p33", "cat": "perro", "name": "Frost Light Razas Pequeñas", "pres": "10 kg", "price": 3205, "cur": "UYU", "img": "p33"}, {"id": "p34", "cat": "perro", "name": "Frost Razas Pequeñas", "pres": "15 kg", "price": 3762, "cur": "UYU", "img": "p34"}, {"id": "p35", "cat": "perro", "name": "Frost Razas Pequeñas", "pres": "10,1 kg", "price": 2585, "cur": "UYU", "img": "p35"}, {"id": "p36", "cat": "perro", "name": "Frost Razas Grandes", "pres": "15 kg + 2 kg", "price": 3192, "cur": "UYU", "img": "p36"}, {"id": "p54", "cat": "perro", "name": "Frost Razas Grandes + Colchoneta de regalo", "pres": "15 kg + 2 kg", "price": 3192, "cur": "UYU", "img": "p54", "flag": "Oferta"}, {"id": "p37", "cat": "perro", "name": "Frost Cachorros", "pres": "15 kg + 2 kg", "price": 4057, "cur": "UYU", "img": "p37"}, {"id": "p38", "cat": "perro", "name": "Pedigree Adulto", "pres": "21 kg", "price": 2820, "cur": "UYU", "img": "p38"}, {"id": "p39", "cat": "perro", "name": "Gran Plus", "pres": "15 kg + 1,5 kg", "price": 2990, "cur": "UYU", "img": "p39"}, {"id": "p40", "cat": "perro", "name": "Equilibrio Razas Pequeñas", "pres": "7,5 kg", "price": 2047, "cur": "UYU", "img": "p40"}, {"id": "p41", "cat": "perro", "name": "Equilibrio Razas Medianas", "pres": "15 kg + 3 kg", "price": 3479, "cur": "UYU", "img": "p41"}, {"id": "p42", "cat": "perro", "name": "Equilibrio Razas Medianas", "pres": "15 kg", "price": 3434, "cur": "UYU", "img": "p42"}, {"id": "p43", "cat": "perro", "name": "Natural Dog", "pres": "22 kg + 2 kg", "price": 2350, "cur": "UYU", "img": "p43"}, {"id": "p44", "cat": "perro", "name": "Lager Adultos", "pres": "22 kg + 10 kg", "price": 2475, "cur": "UYU", "img": "p44"}, {"id": "p45", "cat": "perro", "name": "Primocao", "pres": "22 kg", "price": 2003, "cur": "UYU", "img": "p45"}, {"id": "p46", "cat": "perro", "name": "Dogui Adultos", "pres": "21 kg", "price": 1990, "cur": "UYU", "img": "p46"}, {"id": "p47", "cat": "perro", "name": "Charrua Adultos", "pres": "22 kg", "price": 1850, "cur": "UYU", "img": "p47"}, {"id": "p48", "cat": "perro", "name": "The Golden Choice", "pres": "16 kg + 2 kg", "price": 2640, "cur": "UYU", "img": "p48"}, {"id": "p49", "cat": "perro", "name": "Rex Adultos", "pres": "25 kg", "price": 1280, "cur": "UYU", "img": "p49"}, {"id": "p50", "cat": "perro", "name": "Golden Special Adultos", "pres": "20 kg", "price": 2000, "cur": "UYU", "img": "p50"}, {"id": "p51", "cat": "perro", "name": "Golden Senior", "pres": "15 kg", "price": 2000, "cur": "UYU", "img": "p51"}, {"id": "p52", "cat": "perro", "name": "Vagoneta Adultos", "pres": "20 kg", "price": 1460, "cur": "UYU", "img": "p52"}, {"id": "p53", "cat": "perro", "name": "Estampa Criadores Adultos", "pres": "15 kg", "price": 1500, "cur": "UYU", "img": "p53"}, {"id": "p55", "cat": "perro", "name": "Nativa Adulto All Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p55", "flag": "Nuevo"}, {"id": "p56", "cat": "perro", "name": "Nativa Cachorros All Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p56", "flag": "Nuevo"}, {"id": "p57", "cat": "perro", "name": "Nativa Adulto Small Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p57", "flag": "Nuevo"}, {"id": "p58", "cat": "perro", "name": "Nativa Senior & Light All Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p58", "flag": "Nuevo"}, {"id": "f01", "cat": "granja", "name": "Ponedora Granulada Fase 1", "pres": "25 kg", "price": 13.3, "cur": "USD", "img": "f01"}, {"id": "f02", "cat": "granja", "name": "Ponedora Molida Fase 2", "pres": "25 kg", "price": 13.0, "cur": "USD", "img": "f02"}, {"id": "f03", "cat": "granja", "name": "Ponedora Granulada Fase 2", "pres": "25 kg", "price": 13.38, "cur": "USD", "img": "f03"}, {"id": "f04", "cat": "granja", "name": "Ponedora Recría", "pres": "25 kg", "price": 13.38, "cur": "USD", "img": "f04"}, {"id": "f05", "cat": "granja", "name": "Pollito Bebé", "pres": "25 kg", "price": 15.17, "cur": "USD", "img": "f05"}, {"id": "f06", "cat": "granja", "name": "Pollo Terminación", "pres": "25 kg", "price": 14.58, "cur": "USD", "img": "f06"}, {"id": "f07", "cat": "granja", "name": "Mantenimiento Vacunos", "pres": "25 kg", "price": 9.9, "cur": "USD", "img": "f07"}, {"id": "f08", "cat": "granja", "name": "Terneros", "pres": "25 kg", "price": 10.93, "cur": "USD", "img": "f08"}, {"id": "f09", "cat": "granja", "name": "Cerdos Engorde", "pres": "25 kg", "price": 11.71, "cur": "USD", "img": "f09"}, {"id": "f10", "cat": "granja", "name": "Lechones", "pres": "25 kg", "price": 14.61, "cur": "USD", "img": "f10"}, {"id": "f11", "cat": "granja", "name": "Cerdas Gestantes y Lactantes", "pres": "25 kg", "price": 13.3, "cur": "USD", "img": "f11"}, {"id": "f12", "cat": "granja", "name": "Ovinos", "pres": "25 kg", "price": 10.54, "cur": "USD", "img": "f12"}, {"id": "f13", "cat": "granja", "name": "Conejos", "pres": "25 kg", "price": 13.51, "cur": "USD", "img": "f13"}, {"id": "s01", "cat": "granos", "name": "Arroz", "pres": "25 kg", "price": 565, "cur": "UYU", "img": "s01"}, {"id": "s02", "cat": "granos", "name": "Maíz Entero", "pres": "25 kg", "price": 10.5, "cur": "USD", "img": "s02"}, {"id": "s03", "cat": "granos", "name": "Maíz Quebrado", "pres": "25 kg", "price": 10.6, "cur": "USD", "img": "s03"}, {"id": "s04", "cat": "granos", "name": "Avena para Caballos", "pres": "35 kg", "price": 715, "cur": "UYU", "img": "s04"}, {"id": "f14", "cat": "granja", "name": "Suplemento Proteico", "pres": "1 kg", "price": 515, "cur": "UYU", "img": "f14"}, {"id": "f15", "cat": "granja", "name": "Suplemento Vitamínico", "pres": "", "price": 620, "cur": "UYU", "img": "f15"}, {"id": "c01", "cat": "cuidado", "name": "Antiparasitario Pipeta", "pres": "pipeta", "price": 449, "cur": "UYU", "img": "c01"}, {"id": "c02", "cat": "cuidado", "name": "Simparica Trio (5–10 kg)", "pres": "comp. masticable", "price": 10.76, "cur": "USD", "img": "c02"}, {"id": "c03", "cat": "cuidado", "name": "Simparica Trio (20–40 kg)", "pres": "comp. masticable", "price": 16.92, "cur": "USD", "img": "c03"}, {"id": "c04", "cat": "cuidado", "name": "Simparica Trio (10–20 kg)", "pres": "comp. masticable", "price": 14.04, "cur": "USD", "img": "c04"}, {"id": "c05", "cat": "cuidado", "name": "Simparica Trio (40–60 kg)", "pres": "comp. masticable", "price": 17.42, "cur": "USD", "img": "c05"}, {"id": "c06", "cat": "cuidado", "name": "Finn Gel — Veneno para cucarachas", "pres": "30 g", "price": 725, "cur": "UYU", "img": "c06"}, {"id": "c07", "cat": "cuidado", "name": "Antiparasitario Interno y Externo", "pres": "frasco", "price": 9.75, "cur": "USD", "img": "c07"}, {"id": "c08", "cat": "cuidado", "name": "Veneno Hormigas Granulado", "pres": "", "price": 6.62, "cur": "USD", "img": "c08"}, {"id": "c09", "cat": "cuidado", "name": "Veneno Hormigas en Polvo", "pres": "", "price": 5.1, "cur": "USD", "img": "c09"}, {"id": "c10", "cat": "cuidado", "name": "Auxiliar Educativo", "pres": "", "price": 715, "cur": "UYU", "img": "c10"}, {"id": "c11", "cat": "cuidado", "name": "Mata Pulgas y Garrapatas", "pres": "", "price": 538, "cur": "UYU", "img": "c11"}, {"id": "h01", "cat": "harina", "name": "Harina de Trigo", "pres": "25 kg", "price": 10.68, "cur": "USD", "img": "h01"}, {"id": "h02", "cat": "harina", "name": "Harina de Trigo 0000", "pres": "25 kg", "price": 16.14, "cur": "USD", "img": "h02"}, {"id": "h03", "cat": "harina", "name": "Harina de Trigo 000", "pres": "25 kg", "price": 13.51, "cur": "USD", "img": "h03"}, {"id": "h04", "cat": "harina", "name": "Harina de Trigo 00", "pres": "25 kg", "price": 11.23, "cur": "USD", "img": "h04"}, {"id": "h05", "cat": "harina", "name": "Harina de Trigo Integral", "pres": "25 kg", "price": 15.98, "cur": "USD", "img": "h05"}, {"id": "h06", "cat": "harina", "name": "Harina Uruguay 0000 (pack)", "pres": "12 uds.", "price": 10.8, "cur": "USD", "img": "h06"}, {"id": "h07", "cat": "harina", "name": "Harina Primor 0000 (pack)", "pres": "12 uds.", "price": 13.2, "cur": "USD", "img": "h07"}];
+  var PRODUCTS = [{"id": "g01", "cat": "gato", "name": "Atacama Castrados", "pres": "10 kg", "price": 1785, "cur": "UYU", "img": "g01"}, {"id": "g02", "cat": "gato", "name": "Frost Castrados", "pres": "7,5 kg + 1 kg", "price": 2340, "cur": "UYU", "img": "g02"}, {"id": "g03", "cat": "gato", "name": "Fámil Premium Gatos", "pres": "10 kg + 1 kg", "price": 1450, "cur": "UYU", "img": "g03"}, {"id": "g04", "cat": "gato", "name": "Le Roy Premium", "pres": "10,1 kg", "price": 1470, "cur": "UYU", "img": "g04"}, {"id": "g05", "cat": "gato", "name": "Le Roy Premium Carne", "pres": "10,1 kg", "price": 2540, "cur": "UYU", "img": "g05"}, {"id": "g06", "cat": "gato", "name": "Le Roy Premium", "pres": "10,1 kg + 1 kg", "price": 1470, "cur": "UYU", "img": "g06"}, {"id": "g07", "cat": "gato", "name": "Hiprot Cat Premium", "pres": "5 kg", "price": 590, "cur": "UYU", "img": "g07"}, {"id": "g08", "cat": "gato", "name": "Macanudo Cat", "pres": "5 kg", "price": 470, "cur": "UYU", "img": "g08"}, {"id": "g09", "cat": "gato", "name": "Connie Gatos", "pres": "9 kg", "price": 975, "cur": "UYU", "img": "g09"}, {"id": "g10", "cat": "gato", "name": "Prot Gatos", "pres": "8 kg", "price": 690, "cur": "UYU", "img": "g10"}, {"id": "g11", "cat": "gato", "name": "Criolla Gatos", "pres": "7 kg", "price": 620, "cur": "UYU", "img": "g11"}, {"id": "g12", "cat": "gato", "name": "Equilibrio Gatos", "pres": "7 kg + 750 g", "price": 2147, "cur": "UYU", "img": "g12"}, {"id": "g13", "cat": "gato", "name": "Monkcat Piedra Sanitaria", "pres": "4 kg", "price": 190, "cur": "UYU", "img": "g13"}, {"id": "g14", "cat": "gato", "name": "Stonecat Piedra Sanitaria", "pres": "4 kg", "price": 350, "cur": "UYU", "img": "g14"}, {"id": "g15", "cat": "gato", "name": "Connie Piedra Sanitaria", "pres": "3.8 L", "price": 297, "cur": "UYU", "img": "g15"}, {"id": "g16", "cat": "gato", "name": "Trigato Piedra Sanitaria", "pres": "2.5 kg", "price": 406, "cur": "UYU", "img": "g16"}, {"id": "g17", "cat": "gato", "name": "The Best Piedra Sanitaria", "pres": "1.8 kg", "price": 102, "cur": "UYU", "img": "g17"}, {"id": "g18", "cat": "gato", "name": "Sepicat Piedra Sanitaria", "pres": "6 kg", "price": 490, "cur": "UYU", "img": "g18"}, {"id": "g19", "cat": "gato", "name": "Golden Gatos Castrados", "pres": "10,1 kg", "price": 1930, "cur": "UYU", "img": "g19"}, {"id": "g20", "cat": "gato", "name": "Premier Gatos Castrados", "pres": "7,5 kg", "price": 1783, "cur": "UYU", "img": "g20"}, {"id": "g21", "cat": "gato", "name": "Nativa Gato Adulto Castrado", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "g21", "flag": "Nuevo"}, {"id": "p01", "cat": "perro", "name": "Connie Adultos", "pres": "8 kg", "price": 670, "cur": "UYU", "img": "p01"}, {"id": "p02", "cat": "perro", "name": "Connie Adultos", "pres": "25 kg", "price": 1580, "cur": "UYU", "img": "p02"}, {"id": "p03", "cat": "perro", "name": "Prot Adultos", "pres": "8 kg", "price": 515, "cur": "UYU", "img": "p03"}, {"id": "p04", "cat": "perro", "name": "Prot Adultos", "pres": "20 kg + 3 kg", "price": 1193, "cur": "UYU", "img": "p04"}, {"id": "p05", "cat": "perro", "name": "Criolla Adultos", "pres": "7 kg", "price": 426, "cur": "UYU", "img": "p05"}, {"id": "p06", "cat": "perro", "name": "Criolla Adultos", "pres": "25 kg + 7 kg", "price": 1500, "cur": "UYU", "img": "p06"}, {"id": "p07", "cat": "perro", "name": "Criolla Cachorros", "pres": "7 kg", "price": 601, "cur": "UYU", "img": "p07"}, {"id": "p08", "cat": "perro", "name": "Old Prince Adulto", "pres": "15 kg + 3 kg", "price": 2295, "cur": "UYU", "img": "p08"}, {"id": "p09", "cat": "perro", "name": "Nhock Premium", "pres": "15 kg", "price": 990, "cur": "UYU", "img": "p09"}, {"id": "p10", "cat": "perro", "name": "Nhock Premium", "pres": "25 kg + 10 kg", "price": 1855, "cur": "UYU", "img": "p10"}, {"id": "p11", "cat": "perro", "name": "Atacama Adultos", "pres": "20 kg + 2 kg", "price": 2940, "cur": "UYU", "img": "p11"}, {"id": "p12", "cat": "perro", "name": "Macanudo", "pres": "7 kg", "price": 329, "cur": "UYU", "img": "p12"}, {"id": "p13", "cat": "perro", "name": "Astro Razas Pequeñas", "pres": "7 kg", "price": 1444, "cur": "UYU", "img": "p13"}, {"id": "p14", "cat": "perro", "name": "Astro Razas Pequeñas", "pres": "14 kg", "price": 2741, "cur": "UYU", "img": "p14"}, {"id": "p15", "cat": "perro", "name": "Astro Senior", "pres": "7 kg", "price": 1440, "cur": "UYU", "img": "p15"}, {"id": "p16", "cat": "perro", "name": "Astro Senior", "pres": "14 kg + 2 kg", "price": 2708, "cur": "UYU", "img": "p16"}, {"id": "p17", "cat": "perro", "name": "Astro Adultos", "pres": "14 kg + 3 kg", "price": 2258, "cur": "UYU", "img": "p17"}, {"id": "p18", "cat": "perro", "name": "Falucho", "pres": "7 kg", "price": 325, "cur": "UYU", "img": "p18"}, {"id": "p19", "cat": "perro", "name": "Oriunda Adultos", "pres": "7 kg", "price": 325, "cur": "UYU", "img": "p19"}, {"id": "p20", "cat": "perro", "name": "Oriunda Adultos", "pres": "20 kg + 2 kg", "price": 950, "cur": "UYU", "img": "p20"}, {"id": "p21", "cat": "perro", "name": "Bandido's", "pres": "7 kg", "price": 335, "cur": "UYU", "img": "p21"}, {"id": "p22", "cat": "perro", "name": "Fridy", "pres": "7 kg", "price": 328, "cur": "UYU", "img": "p22"}, {"id": "p23", "cat": "perro", "name": "Hiprot Dog Adultos", "pres": "7 kg", "price": 535, "cur": "UYU", "img": "p23"}, {"id": "p24", "cat": "perro", "name": "Hiprot Dog Adultos", "pres": "20 kg", "price": 1165, "cur": "UYU", "img": "p24"}, {"id": "p25", "cat": "perro", "name": "Bravo Light", "pres": "10 kg", "price": 1150, "cur": "UYU", "img": "p25"}, {"id": "p26", "cat": "perro", "name": "Bravo Light", "pres": "15 kg + 2 kg", "price": 1600, "cur": "UYU", "img": "p26"}, {"id": "p27", "cat": "perro", "name": "Bravo Baby", "pres": "10 kg + 1 kg", "price": 1250, "cur": "UYU", "img": "p27"}, {"id": "p28", "cat": "perro", "name": "Bravo Baby", "pres": "15 kg + 2 kg", "price": 1665, "cur": "UYU", "img": "p28"}, {"id": "p29", "cat": "perro", "name": "Bravo Razas Pequeñas", "pres": "10 kg + 1 kg", "price": 1200, "cur": "UYU", "img": "p29"}, {"id": "p30", "cat": "perro", "name": "Bravo Original", "pres": "15 kg", "price": 1365, "cur": "UYU", "img": "p30"}, {"id": "p31", "cat": "perro", "name": "Fámil Premium Perros", "pres": "15 kg", "price": 1335, "cur": "UYU", "img": "p31"}, {"id": "p32", "cat": "perro", "name": "Nero Original", "pres": "25 kg", "price": 2003, "cur": "UYU", "img": "p32"}, {"id": "p33", "cat": "perro", "name": "Frost Light Razas Pequeñas", "pres": "10 kg", "price": 3205, "cur": "UYU", "img": "p33"}, {"id": "p34", "cat": "perro", "name": "Frost Razas Pequeñas", "pres": "15 kg", "price": 3762, "cur": "UYU", "img": "p34"}, {"id": "p35", "cat": "perro", "name": "Frost Razas Pequeñas", "pres": "10,1 kg", "price": 2585, "cur": "UYU", "img": "p35"}, {"id": "p36", "cat": "perro", "name": "Frost Razas Grandes", "pres": "15 kg + 2 kg", "price": 3192, "cur": "UYU", "img": "p36"}, {"id": "p54", "cat": "perro", "name": "Frost Razas Grandes + Colchoneta de regalo", "pres": "15 kg + 2 kg", "price": 3192, "cur": "UYU", "img": "p54", "flag": "Oferta"}, {"id": "p37", "cat": "perro", "name": "Frost Cachorros", "pres": "15 kg + 2 kg", "price": 4057, "cur": "UYU", "img": "p37"}, {"id": "p38", "cat": "perro", "name": "Pedigree Adulto", "pres": "21 kg", "price": 2820, "cur": "UYU", "img": "p38"}, {"id": "p39", "cat": "perro", "name": "Gran Plus", "pres": "15 kg + 1,5 kg", "price": 2990, "cur": "UYU", "img": "p39"}, {"id": "p40", "cat": "perro", "name": "Equilibrio Razas Pequeñas", "pres": "7,5 kg", "price": 2047, "cur": "UYU", "img": "p40"}, {"id": "p41", "cat": "perro", "name": "Equilibrio Razas Medianas", "pres": "15 kg + 3 kg", "price": 3479, "cur": "UYU", "img": "p41"}, {"id": "p42", "cat": "perro", "name": "Equilibrio Razas Medianas", "pres": "15 kg", "price": 3434, "cur": "UYU", "img": "p42"}, {"id": "p43", "cat": "perro", "name": "Natural Dog", "pres": "22 kg + 2 kg", "price": 2350, "cur": "UYU", "img": "p43"}, {"id": "p44", "cat": "perro", "name": "Lager Adultos", "pres": "22 kg + 10 kg", "price": 2475, "cur": "UYU", "img": "p44"}, {"id": "p45", "cat": "perro", "name": "Primocao", "pres": "22 kg", "price": 2003, "cur": "UYU", "img": "p45"}, {"id": "p46", "cat": "perro", "name": "Dogui Adultos", "pres": "21 kg", "price": 1990, "cur": "UYU", "img": "p46"}, {"id": "p47", "cat": "perro", "name": "Charrua Adultos", "pres": "22 kg", "price": 1850, "cur": "UYU", "img": "p47"}, {"id": "p48", "cat": "perro", "name": "The Golden Choice", "pres": "16 kg + 2 kg", "price": 2640, "cur": "UYU", "img": "p48"}, {"id": "p49", "cat": "perro", "name": "Rex Adultos", "pres": "25 kg", "price": 1280, "cur": "UYU", "img": "p49"}, {"id": "p50", "cat": "perro", "name": "Golden Special Adultos", "pres": "20 kg", "price": 2000, "cur": "UYU", "img": "p50"}, {"id": "p51", "cat": "perro", "name": "Golden Senior", "pres": "15 kg", "price": 2000, "cur": "UYU", "img": "p51"}, {"id": "p52", "cat": "perro", "name": "Vagoneta Adultos", "pres": "20 kg", "price": 1460, "cur": "UYU", "img": "p52"}, {"id": "p53", "cat": "perro", "name": "Estampa Criadores Adultos", "pres": "15 kg", "price": 1500, "cur": "UYU", "img": "p53"}, {"id": "p55", "cat": "perro", "name": "Nativa Adulto All Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p55", "flag": "Nuevo"}, {"id": "p56", "cat": "perro", "name": "Nativa Cachorros All Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p56", "flag": "Nuevo"}, {"id": "p57", "cat": "perro", "name": "Nativa Adulto Small Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p57", "flag": "Nuevo"}, {"id": "p58", "cat": "perro", "name": "Nativa Senior & Light All Breeds", "pres": "7,5 kg", "price": null, "cur": "UYU", "img": "p58", "flag": "Nuevo"}, {"id": "f01", "cat": "granja", "name": "Ponedora Granulada Fase 1", "pres": "25 kg", "price": 13.3, "cur": "USD", "img": "f01"}, {"id": "f02", "cat": "granja", "name": "Ponedora Molida Fase 2", "pres": "25 kg", "price": 13.0, "cur": "USD", "img": "f02"}, {"id": "f03", "cat": "granja", "name": "Ponedora Granulada Fase 2", "pres": "25 kg", "price": 13.38, "cur": "USD", "img": "f03"}, {"id": "f04", "cat": "granja", "name": "Ponedora Recría", "pres": "25 kg", "price": 13.38, "cur": "USD", "img": "f04"}, {"id": "f05", "cat": "granja", "name": "Pollito Bebé", "pres": "25 kg", "price": 15.17, "cur": "USD", "img": "f05"}, {"id": "f06", "cat": "granja", "name": "Pollo Terminación", "pres": "25 kg", "price": 14.58, "cur": "USD", "img": "f06"}, {"id": "f07", "cat": "granja", "name": "Mantenimiento Vacunos", "pres": "25 kg", "price": 9.9, "cur": "USD", "img": "f07"}, {"id": "f08", "cat": "granja", "name": "Terneros", "pres": "25 kg", "price": 10.93, "cur": "USD", "img": "f08"}, {"id": "f09", "cat": "granja", "name": "Cerdos Engorde", "pres": "25 kg", "price": 11.71, "cur": "USD", "img": "f09"}, {"id": "f10", "cat": "granja", "name": "Lechones", "pres": "25 kg", "price": 14.61, "cur": "USD", "img": "f10"}, {"id": "f11", "cat": "granja", "name": "Cerdas Gestantes y Lactantes", "pres": "25 kg", "price": 13.3, "cur": "USD", "img": "f11"}, {"id": "f12", "cat": "granja", "name": "Ovinos", "pres": "25 kg", "price": 10.54, "cur": "USD", "img": "f12"}, {"id": "f13", "cat": "granja", "name": "Conejos", "pres": "25 kg", "price": 13.51, "cur": "USD", "img": "f13"}, {"id": "s01", "cat": "granos", "name": "Arroz", "pres": "25 kg", "price": 565, "cur": "UYU", "img": "s01"}, {"id": "s02", "cat": "granos", "name": "Maíz Entero", "pres": "25 kg", "price": 10.5, "cur": "USD", "img": "s02"}, {"id": "s03", "cat": "granos", "name": "Maíz Quebrado", "pres": "25 kg", "price": 10.6, "cur": "USD", "img": "s03"}, {"id": "s04", "cat": "granos", "name": "Avena para Caballos", "pres": "35 kg", "price": 715, "cur": "UYU", "img": "s04"}, {"id": "f14", "cat": "granja", "name": "Suplemento Proteico", "pres": "1 kg", "price": 515, "cur": "UYU", "img": "f14"}, {"id": "f15", "cat": "granja", "name": "Suplemento Vitamínico", "pres": "", "price": 620, "cur": "UYU", "img": "f15"}, {"id": "c01", "cat": "cuidado", "name": "Antiparasitario Pipeta", "pres": "pipeta", "price": 449, "cur": "UYU", "img": "c01"}, {"id": "c02", "cat": "cuidado", "name": "Simparica Trio (5–10 kg)", "pres": "comp. masticable", "price": 10.76, "cur": "USD", "img": "c02"}, {"id": "c03", "cat": "cuidado", "name": "Simparica Trio (20–40 kg)", "pres": "comp. masticable", "price": 16.92, "cur": "USD", "img": "c03"}, {"id": "c04", "cat": "cuidado", "name": "Simparica Trio (10–20 kg)", "pres": "comp. masticable", "price": 14.04, "cur": "USD", "img": "c04"}, {"id": "c05", "cat": "cuidado", "name": "Simparica Trio (40–60 kg)", "pres": "comp. masticable", "price": 17.42, "cur": "USD", "img": "c05"}, {"id": "c06", "cat": "cuidado", "name": "Finn Gel — Veneno para cucarachas", "pres": "30 g", "price": 725, "cur": "UYU", "img": "c06"}, {"id": "c07", "cat": "cuidado", "name": "Antiparasitario Interno y Externo", "pres": "frasco", "price": 9.75, "cur": "USD", "img": "c07"}, {"id": "c08", "cat": "cuidado", "name": "Veneno Hormigas Granulado", "pres": "", "price": 6.62, "cur": "USD", "img": "c08"}, {"id": "c09", "cat": "cuidado", "name": "Veneno Hormigas en Polvo", "pres": "", "price": 5.1, "cur": "USD", "img": "c09"}, {"id": "c10", "cat": "cuidado", "name": "Auxiliar Educativo", "pres": "", "price": 715, "cur": "UYU", "img": "c10"}, {"id": "c11", "cat": "cuidado", "name": "Mata Pulgas y Garrapatas", "pres": "", "price": 538, "cur": "UYU", "img": "c11"}, {"id": "h01", "cat": "harina", "name": "Harina de Trigo", "pres": "25 kg", "price": 10.68, "cur": "USD", "img": "h01"}, {"id": "h02", "cat": "harina", "name": "Harina de Trigo 0000", "pres": "25 kg", "price": 16.14, "cur": "USD", "img": "h02"}, {"id": "h03", "cat": "harina", "name": "Harina de Trigo 000", "pres": "25 kg", "price": 13.51, "cur": "USD", "img": "h03"}, {"id": "h04", "cat": "harina", "name": "Harina de Trigo 00", "pres": "25 kg", "price": 11.23, "cur": "USD", "img": "h04"}, {"id": "h05", "cat": "harina", "name": "Harina de Trigo Integral", "pres": "25 kg", "price": 15.98, "cur": "USD", "img": "h05"}, {"id": "h06", "cat": "harina", "name": "Harina Uruguay 0000 (pack)", "pres": "12 uds.", "price": 10.8, "cur": "USD", "img": "h06"}, {"id": "h07", "cat": "harina", "name": "Harina Primor 0000 (pack)", "pres": "12 uds.", "price": 13.2, "cur": "USD", "img": "h07"}];
 
   var catLabel = {};
   CATS.forEach(function(c){ catLabel[c.id] = c.label; });
@@ -96,7 +96,8 @@
     return cur === "USD" ? fmtUSD(price) : fmt(price);
   }
   function waLink(p){
-    var msg = "Hola La Barraquita! Quiero pedir: " + p.name + " (" + p.pres + "). ¿Está disponible?";
+    var pres = p.pres ? " (" + p.pres + ")" : "";
+    var msg = "Hola La Barraquita! Quiero pedir: " + p.name + pres + ". ¿Está disponible?";
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   }
   /* Link de WhatsApp de una oferta del carrusel (las piezas sin producto puntual llevan mensaje genérico) */
@@ -107,23 +108,8 @@
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   }
 
-  var DESC = {
-    perro:"Alimento balanceado para perros. Coordiná tu pedido y te lo preparamos.",
-    gato:"Alimento balanceado para gatos. Coordiná tu pedido y te lo preparamos.",
-    granja:"Ración para animales de granja. Presentación de 25 kg salvo indicación. Precio en dólares.",
-    granos:"Grano e insumo a granel para la alimentación de tus animales.",
-    cuidado:"Producto de sanidad animal y control de plagas. Consultá al veterinario por la dosis.",
-    harina:"Harina de trigo. Precio en dólares."
-  };
-
-  /* Descripción según el tipo de producto (contempla subcategorías dentro de una categoría) */
-  function descFor(p){
-    if(/sanitaria/i.test(p.name)) return "Piedra sanitaria absorbente para gatos. Coordiná tu pedido y te lo preparamos.";
-    return DESC[p.cat] || "";
-  }
-
   var byId = {};
-  PRODUCTS.forEach(function(p){ byId[p.img] = p; });
+  PRODUCTS.forEach(function(p){ byId[p.id] = p; });
 
   /* URLs de las fichas estáticas (js/rutas.js, generado por tools/build-seo.mjs) */
   var RUTAS = window.LB_RUTAS || {};
@@ -139,14 +125,74 @@
     if(!window.lbEcommerce) return {};
     return window.lbEcommerce(lineas.map(function(l){
       var p = l[0];
-      return [{ id:p.id, name:p.name, pres:p.pres, cat:catLabel[p.cat], price:p.price, cur:p.cur }, l[1]];
+      return [{ id:p.id, name:p.name, pres:p.pres, cat:catLabel[p.cat] || p.cat, price:p.price, cur:p.cur }, l[1]];
     }));
   }
 
-  var cart = {};
+  var STORAGE_KEY = "lb_cart_v1";
+  function loadCart(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return {};
+      var parsed = JSON.parse(raw);
+      if(!parsed || typeof parsed !== "object") return {};
+      var out = {};
+      Object.keys(parsed).forEach(function(id){
+        var v = parsed[id];
+        var qty = typeof v === "number" ? v : (v && Number(v.qty));
+        if(byId[id] && qty > 0) out[id] = Math.max(1, Math.floor(qty));
+      });
+      return out;
+    }catch(e){
+      return {};
+    }
+  }
+  function saveCart(){
+    try{
+      var ids = Object.keys(cart);
+      if(!ids.length){ localStorage.removeItem(STORAGE_KEY); return; }
+      var snap = {};
+      ids.forEach(function(id){
+        var p = byId[id];
+        if(!p) return;
+        snap[id] = {
+          id: p.id,
+          name: p.name,
+          pres: p.pres || "",
+          price: (p.price === null || p.price === undefined) ? null : p.price,
+          cur: p.cur || "UYU",
+          img: IMGS[p.img] ? "/" + IMGS[p.img] : "",
+          cat: catLabel[p.cat] || "",
+          qty: cart[id]
+        };
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+    }catch(e){}
+  }
+
+  var cart = loadCart();
   function cartCount(){ var n=0; for(var k in cart){ n += cart[k]; } return n; }
-  function cartTotals(){ var t={UYU:0,USD:0}; for(var k in cart){ var p=byId[k]; if(p.price!==null&&p.price!==undefined){ t[p.cur]+=cart[k]*p.price; } } return t; }
-  function totalsText(){ var t=cartTotals(), a=[]; if(t.UYU>0) a.push(fmt(t.UYU)); if(t.USD>0) a.push(fmtUSD(t.USD)); return a.length?a.join(" + "):"Consultar"; }
+  function cartTotals(){
+    var t={UYU:0,USD:0,consult:0};
+    for(var k in cart){
+      var p=byId[k];
+      if(!p) continue;
+      if(p.price!==null&&p.price!==undefined){ t[p.cur]+=cart[k]*p.price; }
+      else { t.consult += cart[k]; }
+    }
+    return t;
+  }
+  function totalsText(){
+    var t=cartTotals(), a=[];
+    if(t.UYU>0) a.push(fmt(t.UYU));
+    if(t.USD>0) a.push(fmtUSD(t.USD));
+    if(t.consult>0){
+      var cTxt = t.consult + (t.consult===1 ? " producto a consultar" : " productos a consultar");
+      if(a.length) a.push(cTxt);
+      else return "Consultar";
+    }
+    return a.length?a.join(" + "):"Consultar";
+  }
 
   var state = { cat:"todos", q:"", sub:null, subLabel:"", sort:"default", page:0 };
 
@@ -242,10 +288,9 @@
 
     grid.innerHTML = visible.map(function(p){
       var name = esc(p.name);
-      // El título enlaza a la ficha estática (SEO); el clic normal sigue abriendo el modal.
       var url = RUTAS[p.id];
-      return '<article class="card" data-id="' + p.img + '" tabindex="0" role="button" aria-label="Ver ' + name + '">' +
-        '<div class="card-art">' + (p.flag ? '<span class="flag">' + p.flag + '</span>' : '') +
+      return '<article class="card">' +
+        '<div class="card-art">' + (p.flag ? '<span class="flag">' + esc(p.flag) + '</span>' : '') +
           (IMGS[p.img] ? '<img src="' + IMGS[p.img] + '" alt="' + name + '"' + (/sanitaria/i.test(p.name) ? ' class="litter"' : '') + ' loading="lazy">' : ICONS[p.cat]) +
         '</div>' +
         '<div class="card-body">' +
@@ -255,7 +300,7 @@
           (p.gift ? '<span class="gift">' + esc(p.gift) + '</span>' : '') +
           '<div class="card-foot">' +
             '<span class="price">' + fmtP(p.price, p.cur) + '</span>' +
-            '<button class="btn-add" data-add="' + p.img + '" aria-label="Agregar ' + name + ' al pedido">' +
+            '<button class="btn-add" type="button" data-add="' + esc(p.id) + '" aria-label="Agregar ' + name + ' al pedido">' +
               PLUS + 'Agregar</button>' +
           '</div>' +
         '</div>' +
@@ -297,14 +342,22 @@
     render();
   });
 
+  var homeEl = document.getElementById("view-home");
+  var aboutEl = document.getElementById("nosotros");
+  function showHome(){ if(aboutEl) aboutEl.hidden = true; if(homeEl) homeEl.hidden = false; }
+  function showAbout(){ if(homeEl) homeEl.hidden = true; if(aboutEl) aboutEl.hidden = false; window.scrollTo(0, 0); }
+  function clearHash(){ try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
+
   document.getElementById("q").addEventListener("input", function(e){
+    if(aboutEl && !aboutEl.hidden){ showHome(); clearHash(); }
     state.q = e.target.value;
     render();
   });
   /* Búsqueda por URL (?q=astro): la usa el SearchAction de Google y sirve para compartir búsquedas */
+  var arrivedWithQuery = false;
   try{
     var q0 = new URLSearchParams(location.search).get("q");
-    if(q0){ document.getElementById("q").value = q0; state.q = q0; }
+    if(q0){ document.getElementById("q").value = q0; state.q = q0; arrivedWithQuery = true; }
   }catch(e){}
 
   /* Ir a una página del catálogo y volver al principio de la grilla */
@@ -325,18 +378,14 @@
   (function(){
     var navRow = document.getElementById("navRow");
     if(!navRow) return;
-    var homeEl = document.getElementById("view-home");
-    var aboutEl = document.getElementById("nosotros");
-    function showHome(){ if(aboutEl) aboutEl.hidden = true; if(homeEl) homeEl.hidden = false; }
-    function showAbout(){ if(homeEl) homeEl.hidden = true; if(aboutEl) aboutEl.hidden = false; window.scrollTo(0, 0); }
-    function clearHash(){ try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
     var NAV = [
       {label:"Inicio", cat:"todos"},
       {label:"Perros", cat:"perro", sub:[
         {label:"Cachorros", inc:["cachorro","baby"]},
         {label:"Adultos", exc:["cachorro","baby","senior"]},
         {label:"Mayores de 7 años", inc:["senior","mayor"]},
-        {label:"Razas pequeñas", inc:["pequen"]},
+        {label:"Light", inc:["light"]},
+        {label:"Razas pequeñas", inc:["pequen","small"]},
         {label:"Razas grandes y medianas", inc:["grande","median"]},
         {label:"Ver todos los perros", cat:"perro"}
       ]},
@@ -487,11 +536,9 @@
   document.getElementById("btnMayor").href =
     "https://wa.me/" + WA + "?text=" + encodeURIComponent("¡Hola La Barraquita! Me interesa comprar POR MAYOR. ¿Me pueden pasar la lista de precios mayoristas?");
 
-  /* ── Elementos del carrito y la ficha ── */
+  /* ── Elementos del carrito ── */
   var fab = document.getElementById("cartBtn");
   var fabCount = document.getElementById("cartCount");
-  var modalOverlay = document.getElementById("modalOverlay");
-  var modalBody = document.getElementById("modalBody");
   var cartOverlay = document.getElementById("cartOverlay");
   var drawerItems = document.getElementById("drawerItems");
   var drawerFoot = document.getElementById("drawerFoot");
@@ -499,6 +546,7 @@
   var checkout = document.getElementById("checkout");
   var toastEl = document.getElementById("toast");
   var toastTimer;
+  var lastFocused = null;
 
   function toast(msg){
     toastEl.textContent = msg;
@@ -507,27 +555,51 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1600);
   }
 
-  function anyOpen(){ return modalOverlay.classList.contains("open") || cartOverlay.classList.contains("open"); }
-  function openOverlay(ov){ ov.classList.add("open"); document.body.style.overflow = "hidden"; }
-  function closeOverlay(ov){ ov.classList.remove("open"); if(!anyOpen()){ document.body.style.overflow = ""; } }
+  function focusables(root){
+    return Array.prototype.slice.call(
+      root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function(el){ return el.offsetParent !== null; });
+  }
+
+  function openCart(){
+    if(cartOverlay.classList.contains("open")) return;
+    lastFocused = document.activeElement;
+    cartOverlay.classList.add("open");
+    cartOverlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    var closeBtn = cartOverlay.querySelector("[data-close]");
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeCart(){
+    if(!cartOverlay.classList.contains("open")) return;
+    cartOverlay.classList.remove("open");
+    cartOverlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if(lastFocused && typeof lastFocused.focus === "function" && document.contains(lastFocused)){
+      lastFocused.focus();
+    }
+    lastFocused = null;
+  }
 
   function bump(){ fab.classList.remove("bump"); void fab.offsetWidth; fab.classList.add("bump"); }
 
-  function updateCart(){
+  function updateCart(skipSave){
+    if(!skipSave) saveCart();
     var n = cartCount();
     fabCount.textContent = n;
     fab.classList.toggle("has", n > 0);
     renderDrawer();
   }
   function addToCart(id, qty){
+    if(!byId[id]) return;
     cart[id] = (cart[id] || 0) + (qty || 1);
     updateCart();
     ga("add_to_cart", gaEco([[byId[id], qty || 1]]));
   }
-  function cartLineas(){ return Object.keys(cart).map(function(id){ return [byId[id], cart[id]]; }); }
+  function cartLineas(){ return Object.keys(cart).filter(function(id){ return !!byId[id]; }).map(function(id){ return [byId[id], cart[id]]; }); }
 
   function renderDrawer(){
-    var ids = Object.keys(cart);
+    var ids = Object.keys(cart).filter(function(id){ return !!byId[id]; });
     if(!ids.length){
       drawerItems.innerHTML = '<div class="cart-empty">Tu pedido está vacío.<br>Agregá productos del catálogo y aparecerán acá.</div>';
       drawerFoot.hidden = true;
@@ -540,16 +612,16 @@
         (IMGS[p.img] ? '<img src="' + IMGS[p.img] + '" alt="">' : '') +
         '<div class="d-item-info">' +
           '<h4>' + esc(p.name) + '</h4>' +
-          '<div class="d-pres">' + esc(p.pres) + '</div>' +
+          (p.pres ? '<div class="d-pres">' + esc(p.pres) + '</div>' : '') +
           '<div class="d-item-controls">' +
             '<div class="qty qty-sm">' +
-              '<button data-dec="' + id + '" aria-label="Restar uno">−</button>' +
+              '<button type="button" data-dec="' + esc(id) + '" aria-label="Restar uno">−</button>' +
               '<span>' + q + '</span>' +
-              '<button data-inc="' + id + '" aria-label="Sumar uno">+</button>' +
+              '<button type="button" data-inc="' + esc(id) + '" aria-label="Sumar uno">+</button>' +
             '</div>' +
             '<span class="d-line">' + fmtP(p.price===null?null:p.price*q, p.cur) + '</span>' +
           '</div>' +
-          '<button class="d-remove" data-rm="' + id + '">Quitar</button>' +
+          '<button type="button" class="d-remove" data-rm="' + esc(id) + '">Quitar</button>' +
         '</div>' +
       '</div>';
     }).join("");
@@ -558,12 +630,14 @@
     // Valor del pedido para el evento whatsapp_click del carrito (js/analytics.js)
     var eco = gaEco(cartLineas());
     if(eco.currency){ checkout.dataset.gaValue = eco.value; checkout.dataset.gaCurrency = eco.currency; }
+    else { delete checkout.dataset.gaValue; delete checkout.dataset.gaCurrency; }
   }
 
   function checkoutLink(){
-    var lines = Object.keys(cart).map(function(id){
+    var lines = Object.keys(cart).filter(function(id){ return !!byId[id]; }).map(function(id){
       var p = byId[id], q = cart[id];
-      return "• " + q + "× " + p.name + " (" + p.pres + ") — " + fmtP(p.price===null?null:p.price*q, p.cur);
+      var pres = p.pres ? " (" + p.pres + ")" : "";
+      return "• " + q + "× " + p.name + pres + " — " + fmtP(p.price===null?null:p.price*q, p.cur);
     });
     var msg = "Hola La Barraquita! Quiero hacer este pedido:\n\n" + lines.join("\n") +
       "\n\nTotal: " + totalsText() + "\n\n¿Me confirman disponibilidad y cómo coordinamos la entrega?";
@@ -574,104 +648,68 @@
     var inc = e.target.closest("[data-inc]");
     var dec = e.target.closest("[data-dec]");
     var rm = e.target.closest("[data-rm]");
-    if(inc){ cart[inc.getAttribute("data-inc")]++; updateCart(); }
-    else if(dec){ var id = dec.getAttribute("data-dec"); cart[id]--; if(cart[id] <= 0){ delete cart[id]; } updateCart(); }
+    if(inc){ var idInc = inc.getAttribute("data-inc"); if(cart[idInc]){ cart[idInc]++; updateCart(); } }
+    else if(dec){ var id = dec.getAttribute("data-dec"); if(cart[id]){ cart[id]--; if(cart[id] <= 0){ delete cart[id]; } updateCart(); } }
     else if(rm){ delete cart[rm.getAttribute("data-rm")]; updateCart(); }
   });
 
   checkout.addEventListener("click", function(){ ga("begin_checkout", gaEco(cartLineas())); });
 
-  fab.addEventListener("click", function(){ openOverlay(cartOverlay); });
-
-  /* Ficha de producto */
-  var modalQty = 1, modalId = null;
-  function openModal(id){
-    var p = byId[id];
-    modalId = id; modalQty = 1;
-    modalBody.innerHTML =
-      (IMGS[p.img]
-        ? '<figure class="modal-art"><img src="' + IMGS[p.img] + '" alt="' + esc(p.name) + ' — La Barraquita" decoding="async"></figure>'
-        : '<figure class="modal-art">' + (ICONS[p.cat] || '') + '</figure>') +
-      '<div class="modal-head">' +
-        '<span class="modal-cat">' + catLabel[p.cat] + '</span>' +
-        (p.flag ? '<span class="m-flag">' + p.flag + '</span>' : '') +
-      '</div>' +
-      '<h3>' + esc(p.name) + '</h3>' +
-      '<div class="m-pres">' + esc(p.pres) + '</div>' +
-      (p.gift ? '<div class="m-gift">' + esc(p.gift) + '</div>' : '') +
-      '<p class="m-desc">' + esc(descFor(p)) + '</p>' +
-      '<div class="m-price">' + fmtP(p.price, p.cur) + '</div>' +
-      '<div class="modal-actions">' +
-        '<div class="qty">' +
-          '<button data-mq="dec" aria-label="Restar uno">−</button>' +
-          '<span id="mqty">1</span>' +
-          '<button data-mq="inc" aria-label="Sumar uno">+</button>' +
-        '</div>' +
-        '<button class="btn-checkout" data-madd aria-label="Agregar al pedido">Agregar al pedido</button>' +
-      '</div>' +
-      '<a class="m-single" target="_blank" rel="noopener" href="' + waLink(p) + '">o pedir solo este por WhatsApp →</a>' +
-      (RUTAS[p.id] ? '<a class="m-ficha" href="' + RUTAS[p.id] + '">Ver ficha completa para compartir →</a>' : '');
-    var eco = gaEco([[p, 1]]);
-    var single = modalBody.querySelector(".m-single");
-    if(single && eco.currency){ single.dataset.gaValue = eco.value; single.dataset.gaCurrency = eco.currency; }
-    ga("view_item", eco);
-    openOverlay(modalOverlay);
-  }
-
-  modalOverlay.addEventListener("click", function(e){
-    if(e.target === modalOverlay || e.target.closest("[data-close]")){ closeOverlay(modalOverlay); return; }
-    var mq = e.target.closest("[data-mq]");
-    if(mq){
-      modalQty = mq.getAttribute("data-mq") === "inc" ? modalQty + 1 : Math.max(1, modalQty - 1);
-      document.getElementById("mqty").textContent = modalQty;
-      return;
-    }
-    if(e.target.closest("[data-madd]")){
-      addToCart(modalId, modalQty);
-      bump();
-      openOverlay(cartOverlay);
-      closeOverlay(modalOverlay);
-    }
-  });
+  fab.addEventListener("click", openCart);
 
   cartOverlay.addEventListener("click", function(e){
-    if(e.target === cartOverlay || e.target.closest("[data-close]")){ closeOverlay(cartOverlay); }
+    if(e.target === cartOverlay || e.target.closest("[data-close]")){ closeCart(); }
   });
 
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape"){
-      if(modalOverlay.classList.contains("open")){ closeOverlay(modalOverlay); }
-      else if(cartOverlay.classList.contains("open")){ closeOverlay(cartOverlay); }
+    if(!cartOverlay.classList.contains("open")) return;
+    if(e.key === "Escape"){ e.preventDefault(); closeCart(); return; }
+    if(e.key === "Tab"){
+      var list = focusables(cartOverlay);
+      if(!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
     }
   });
 
-  /* Tocar una tarjeta lleva directo a la ficha del producto (página estática).
-     Si no existe ruta (js/rutas.js sin generar), se abre la vista previa como antes. */
-  function abrirProducto(id){
-    var p = byId[id];
-    var url = p && RUTAS[p.id];
-    if(url){ location.href = url; } else { openModal(id); }
-  }
   grid.addEventListener("click", function(e){
     var add = e.target.closest("[data-add]");
-    if(add){ addToCart(add.getAttribute("data-add"), 1); bump(); toast("Agregado a tu pedido ✓"); return; }
-    // El título ya es un <a href> a la ficha: dejamos que el navegador lo siga.
-    if(e.target.closest("[data-ficha]")) return;
-    var card = e.target.closest(".card[data-id]");
-    if(card){ abrirProducto(card.getAttribute("data-id")); }
-  });
-  grid.addEventListener("keydown", function(e){
-    if(e.key === "Enter" && e.target.classList.contains("card")){ abrirProducto(e.target.getAttribute("data-id")); }
+    if(add){
+      e.preventDefault();
+      addToCart(add.getAttribute("data-add"), 1);
+      bump();
+      toast("Agregado a tu pedido ✓");
+    }
   });
 
+  window.addEventListener("storage", function(e){
+    if(e.key === STORAGE_KEY){ cart = loadCart(); updateCart(true); }
+  });
+  window.addEventListener("pageshow", function(){
+    cart = loadCart();
+    updateCart(true);
+  });
+
+  var lastWin = pageWindow();
   var pagerRt;
   window.addEventListener("resize", function(){
     clearTimeout(pagerRt);
-    pagerRt = setTimeout(function(){ render(true); }, 200);
+    pagerRt = setTimeout(function(){
+      var curWin = pageWindow();
+      if(curWin !== lastWin){ lastWin = curWin; render(true); }
+    }, 200);
   });
 
-  updateCart();
+  updateCart(true);
   render();
+  if(arrivedWithQuery){
+    showHome();
+    setTimeout(function(){
+      var c = document.getElementById("catalogo");
+      if(c) c.scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 60);
+  }
 
   /* ── Carrusel del hero (riel: 3/2/1 por vista) ── */
   (function(){
@@ -697,6 +735,7 @@
       inner.style.setProperty("--bg", 'url("' + bgUrl.replace(/"/g, "%22") + '")');
       var im = document.createElement("img");
       im.src = o.img; im.alt = o.alt; im.loading = i < 3 ? "eager" : "lazy";
+      if(i === 0){ im.fetchPriority = "high"; im.setAttribute("fetchpriority", "high"); }
       inner.appendChild(im); s.appendChild(inner); track.appendChild(s);
     });
     var N = slidesList.length, page = 0, timer = null;
@@ -747,10 +786,14 @@
     car.addEventListener("click", function(e){
       if(dragged){ e.preventDefault(); e.stopPropagation(); dragged = false; }
     }, true);
+    var lastPv = perView();
     var rt;
     window.addEventListener("resize", function(){
       clearTimeout(rt);
-      rt = setTimeout(function(){ if(page > pages() - 1) page = pages() - 1; buildDots(); apply(); }, 150);
+      rt = setTimeout(function(){
+        var curPv = perView();
+        if(curPv !== lastPv){ lastPv = curPv; if(page > pages() - 1) page = pages() - 1; buildDots(); apply(); }
+      }, 150);
     });
     buildDots(); apply(); reset();
   })();
